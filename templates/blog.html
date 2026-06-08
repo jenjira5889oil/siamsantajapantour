@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/blog.css">
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>บทความ เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+     <section id="banner">
+        <div class="banner-background">
+            <video autoplay muted loop playsinline>
+                <source src="/static/img/homenewver/bg_bolg.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="context_banner">
+            <h1>บทความญี่ปุ่น</h1>
+            <p>จัดโปรแกรมทัวร์อย่างอิสระ ทุกสไตล์การเที่ยว ครบจบในทริปเดียว</p>
+        </div>
+    </section>
+    <section id="banner_moblie">
+        <div class="banner-background">
+            <img src="/static/img/homenewver/blog/bg_bolg.jpg" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>บทความญี่ปุ่น</h1>
+            <p>จัดโปรแกรมทัวร์อย่างอิสระ ทุกสไตล์การเที่ยว ครบจบในทริปเดียว</p>
+        </div>
+    </section>
+    <section class="blog-sections container">
+        <div class="section-block">
+            <div class="con_link">
+                <p><a class="text_con_link" href="{{ url_for('home') }}">หน้าเเรก</a>/<a class="text_con_link_active"
+                        href="{{ url_for('blog') }}"> บทความเที่ยวญี่ปุ่น</a></p>
+            </div>
+            <div class="desktop-only">
+                <div class="featured-blogs-grid">
+                    {% if featured_blog %}
+                    <div class="blog-item large">
+                        <a href="{{ url_for('view_blog', title=featured_blog.title | replace(' ', '-')) }}">
+                            <img src="{{ url_for('static', filename='upload/blogs/main/' + featured_blog.image_main) }}"
+                                alt="{{ featured_blog.title }}">
+                            <div class="info">
+                                <span class="category">{{ featured_blog.category }}</span>
+                                <h3>{{ featured_blog.title }}</h3>
+                            </div>
+                        </a>
+                    </div>
+                    {% endif %}
+
+                    {% for blog in sub_featured_blogs %}
+                    <div class="blog-item {% if loop.index == 1 %}medium{% else %}small{% endif %}">
+                        <a href="{{ url_for('view_blog', title=blog.title | replace(' ', '-')) }}">
+                            <img src="{{ url_for('static', filename='upload/blogs/main/' + blog.image_main) }}"
+                                alt="{{ blog.title }}">
+                            <div class="info">
+                                <span class="category">{{ blog.category }}</span>
+                                <h4>{{ blog.title }}</h4>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="mobile-only">
+                <div class="blog-slider">
+                    <button class="nav prev" onclick="moveSlide(-1)">❮</button>
+                    <div class="slider-track">
+                        {% for blog in latest_mobile_blogs %}
+                        <div class="slide">
+                            <div class="blog-card">
+                                <a href="{{ url_for('view_blog', title=blog.title | replace(' ', '-') | urlencode) }}">
+                                    <div class="image-container">
+                                        {% if blog.image_main %}
+                                        <img src="{{ url_for('static', filename='upload/blogs/main/' + blog.image_main) }}"
+                                            alt="{{ blog.title }}">
+                                        {% endif %}
+                                        <div class="con_text">
+                                            <span class="category">{{ blog.category }}</span>
+                                            <h4 class="title">{{ blog.title }}</h4>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button class="nav next" onclick="moveSlide(1)">❯</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="choice">
+        <p class="header_choice">เลือกหมวดหมู่ที่ต้องการ</p>
+        <div class="row_choice">
+            <div class="con_row_choice">
+                <a class="category-box" href="{{ url_for('show_category_full', category='ซานต้าพากิน') }}">
+                    <img src="/static/img/homenewver/blog/1.png" alt="ซานต้าพากิน">
+                    <p>ซานต้าพากิน</p>
+                </a>
+                <a class="category-box" href="{{ url_for('show_category_full', category='ซานต้าพาเที่ยว') }}">
+                    <img src="/static/img/homenewver/blog/2.png" alt="ซานต้าพาเที่ยว">
+                    <p>ซานต้าพาเที่ยว</p>
+                </a>
+                <a class="category-box" href="{{ url_for('show_category_full', category='ซานต้าพาพักผ่อน') }}">
+                    <img src="/static/img/homenewver/blog/3.png" alt="ซานต้าพาพักผ่อน">
+                    <p>ซานต้าพาพักผ่อน</p>
+                </a>
+
+            </div>
+            <div class="con_row_choice">
+                                <a class="category-box" href="{{ url_for('show_category_full', category='ซานต้าพาช้อป') }}">
+                    <img src="/static/img/homenewver/blog/4.png" alt="ซานต้าพาช้อป">
+                    <p>ซานต้าพาช้อป</p>
+                </a>
+                <a class="category-box" href="{{ url_for('show_category_full', category='ซานต้าพามู') }}">
+                    <img src="/static/img/homenewver/blog/5.png" alt="ซานต้าพามู">
+                    <p>ซานต้าพามู</p>
+                </a>
+                <a class="category-box" href="{{ url_for('show_category_full', category='ซานต้าพารู้') }}">
+                    <img src="/static/img/homenewver/blog/6.png" alt="ซานต้าพารู้">
+                    <p>ซานต้าพารู้</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+    <section class="blog-sections container">
+        {% for category in categories %}
+        {% set blogs = category_data[category][:5] %}
+        <div class="section-block">
+            <h2 class="section-title">{{ category }}</h2>
+            <div class="custom-grid">
+                {% for blog in blogs %}
+                <div class="blog-card blog-{{ loop.index }}">
+                    <a href="{{ url_for('view_blog', title=blog.title | replace(' ', '-') | urlencode) }}">
+                        <div class="image-wrapper">
+                            <img src="{{ url_for('static', filename='upload/blogs/main/' + blog.image_main) }}"
+                                alt="{{ blog.title }}">
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="more-link">
+                <a href="{{ url_for('show_category_full', category=category) }}">อ่านเพิ่มเติม &gt;</a>
+            </div>
+        </div>
+        <hr>
+        {% endfor %}
+
+    </section>
+
+    {% include 'partials/footer.html' %}
+    <script> let currentSlide = 0; function moveSlide(direction) { const track = document.querySelector('.slider-track'); const slides = document.querySelectorAll('.slide'); const total = slides.length; currentSlide += direction; if (currentSlide < 0) currentSlide = total - 1; if (currentSlide >= total) currentSlide = 0; const offset = -currentSlide * 100; track.style.transform = `translateX(${offset}%)`; } </script>
+</body>
+
+</html>

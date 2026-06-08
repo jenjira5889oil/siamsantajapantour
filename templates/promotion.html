@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/promotion.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>โปรโมชั่น เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+    <section id="banner">
+        <div class="banner-background">
+            <img src="/static/img/homenewver/promotion/bg_promotion.jpg" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>โปรโมชั่น</h1>
+            <p>จัดโปรแกรมทัวร์อย่างอิสระ ทุกสไตล์การเที่ยว ครบจบในทริปเดียว</p>
+        </div>
+    </section>
+    <section id="sec1">
+        <div class="con_link">
+            <p><a class="text_con_link" href="{{ url_for('home') }}">หน้าเเรก</a>/<a class="text_con_link_active"
+                    href="{{ url_for('promotion') }}"> โปรโมชั่น</a></p>
+        </div>
+
+        <div class="all_container">
+            <div class="container">
+                <div class="card">
+                    <img src="/static/img/homenewver/promotion/pomotion01-1.png" alt="โปรโมชั่น 1">
+                    <div class="card-content">
+                        <h3>กระเป๋าเดินทาง
+                        </h3>
+                        <p><strong style="color: #b20000;">1 ใบ ต่อกรุ๊ป
+                            </strong></p>
+                        <div class="details">
+                            <h4>รายละเอียด :</h4>
+                            <ul class="liuncheck">
+                                <li>ลูกค้าจะได้รับกระเป๋าเดินทางขนาด 24 นิ้ว จำนวน 1 ใบ เมื่อจองแพ็คเกจภายใน 1 เดือน</li>
+                                <li>สำหรับสมาชิกเดินทาง2-8ท่าน</li>
+                            </ul>
+                            <h4>ข้อกำหนด:</h4>
+                            <ul class="liuncheck">
+                                <li>กระเป๋าจะมอบให้หลังจากยืนยันเเล้ว 5 วันทำการ</li>
+                                <li>มอบ 1 ใบต่อกรุ๊ป ไม่สามารถแลกเปลี่ยนเป็นเงินสดได้</li>
+                                <li>ชำระค่าทัวร์ครบเต็มจำนวนก่อนวันเดินทางตามที่บริษัทกำหนด</li>
+                            </ul>
+                        </div>
+                        <p class="toggle-btn">อ่านเงื่อนไข +</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="/static/img/homenewver/promotion/pomotion02.png" alt="โปรโมชั่น 1">
+                    <div class="card-content">
+                        <h3>สำหรับคนที่เช็คอิน Google</h3>
+                        <p><strong>1,000 บาท ต่อ 1 คน</strong></p>
+                        <div class="details">
+                            <h4>รายละเอียด :</h4>
+                            <ul class="liuncheck">
+                                <li>ลูกค้าที่เขียนรีวิวใน Google Maps และติดแฮชแท็ก #SiamSanta จะได้รับเงินสด 1,000 บาท
+                                    ต่อ 1 ท่าน</li>
+                            </ul>
+                            <h4>ข้อกำหนด:</h4>
+                            <ul class="liuncheck">
+                                <li>จำกัดสิทธิ์สูงสุด 5 คนต่อกรุ๊ป</li>
+                                <li>รีวิวต้องมีความยาวอย่างน้อย 50 คำ</li>
+                                <li>ถ่ายรูปภาพคู่บริษัทเพื่อเช็คอินพร้อมรีวิว</li>
+                                <li>ชำระค่าแพ็คเกจเต็มจำนวนภายในเดือนที่เข้าติดต่อสอบถาม</li>
+                            </ul>
+                        </div>
+                        <p class="toggle-btn">อ่านเงื่อนไข +</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="/static/img/homenewver/promotion/pomotion03.png" alt="โปรโมชั่น 1">
+                    <div class="card-content">
+                        <h3>Pocket Money</h3>
+                        <p><strong>30,000 เยน ต่อกรุ๊ป</strong></p>
+                        <div class="details">
+                            <h4>รายละเอียด :</h4>
+                            <ul class="liuncheck">
+                                <li>ลูกค้าจะได้รับเงิน Pocket Money 30,000 เยน สำหรับใช้จ่ายในญี่ปุ่นเมื่อจองแพ็คเกจ
+                                    Platinum VVIP หรือ Premium Plus สำหรับกรุ๊ป 5 คนขึ้นไป</li>
+                            </ul>
+                            <h4>ข้อกำหนด:</h4>
+                            <ul class="liuncheck">
+                                <li>ชำระค่าแพ็คเกจเต็มจำนวนภายในเดือนที่เข้าติดต่อสอบถาม</li>
+                                <li>มอบให้ในรูปแบบเงินสด ไม่สามารถแลกเปลี่ยนเป็นส่วนลดอื่นได้</li>
+                            </ul>
+                        </div>
+                        <p class="toggle-btn">อ่านเงื่อนไข +</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="/static/img/homenewver/promotion/pomotion04.png" alt="โปรโมชั่น 1">
+                    <div class="card-content">
+                        <h3>บุฟเฟต์อาหารญี่ปุ่น</h3>
+                        <p><strong>(Japanese Set Buffet)</strong></p>
+                        <div class="details">
+                            <h4>รายละเอียด :</h4>
+                            <ul class="liuncheck">
+                                <li>ลูกค้าจะได้รับบุฟเฟต์อาหารญี่ปุ่นฟรี 1 มื้อ (ตามเส้นทางการเดินทาง)
+                                    เมื่อมีสมาชิกเดินทาง 5 ท่าน ขึ้นไป เฉพาะแพ็คเกจ Gold</li>
+                            </ul>
+                            <h4>ข้อกำหนด:</h4>
+                            <ul class="liuncheck">
+                                <li>ร้านอาหารที่รับจะแจ้งให้ทราบล่วงหน้า</li>
+                                <li>บุฟเฟต์ให้บริการสำหรับสมาชิกทุกคนในกรุ๊ป</li>
+                                <li>ชำระค่าแพ็คเกจเต็มจำนวนภายในเดือนที่เข้าติดต่อสอบถาม</li>
+                                <li>บุฟเฟต์อาหารญี่ปุ่นจะเป็นมื้อในร้านที่กำหนดโดยบริษัท
+                                    และไม่สามารถเลือกสถานที่หรือร้านอาหารอื่นได้ตามต้องการ</li>
+                            </ul>
+                        </div>
+                        <p class="toggle-btn">อ่านเงื่อนไข +</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="/static/img/homenewver/promotion/pomotion05.png" alt="โปรโมชั่น 1">
+                    <div class="card-content">
+                        <h3>ซิมไวไฟ</h3>
+                        <p><strong>ทุกคนในสมาชิก</strong></p>
+                        <div class="details">
+                            <h4>รายละเอียด :</h4>
+                            <ul class="liuncheck">
+                                <li>ลูกค้าทุกคนในกรุ๊ปจะได้รับซิมไวไฟความเร็วสูงพร้อมใช้งานในญี่ปุ่นฟรี 1 ซิมต่อท่าน
+                                    สำหรับสมาชิกเดินทาง 9 ท่านขึ้นไป</li>
+
+                            </ul>
+                            <h4>ข้อกำหนด:</h4>
+                            <ul class="liuncheck">
+                                <li>ซิมจะมอบให้ในวันเดินทาง
+                                </li>
+                                <li>จำกัด 1 ซิมต่อ 1 คนตามจำนวนสมาชิกเดินทาง
+                                </li>
+                                <li>ชำระค่าแพ็คเกจเต็มจำนวนภายในเดือนที่เข้าติดต่อสอบถาม
+                                </li>
+                                <li>ซิมไวไฟที่แจกให้ฟรีจะไม่สามารถคืนเงินหรือแลกเปลี่ยนเป็นบริการอื่น ๆ
+                                    ได้ในกรณีที่ลูกค้าไม่ต้องการใช้
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="toggle-btn">อ่านเงื่อนไข +</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="/static/img/homenewver/promotion/pomotion06.png" alt="โปรโมชั่น 1">
+                    <div class="card-content">
+                        <h3>ส่วนลด 10% สำหรับการ</h3>
+                        <p><strong>จองล่วงหน้า 6 เดือนขึ้นไป</strong></p>
+                        <div class="details">
+                            <h4>รายละเอียด :</h4>
+                            <ul class="liuncheck">
+                                <li>ลูกค้าจะได้รับส่วนลด 10% จากราคาทัวร์ทั้งหมด เมื่อทำการจองล่วงหน้าอย่างน้อย 6 เดือน
+                                    พร้อมชำระเงินมัดจำ 50% ของราคาแพ็คเกจ
+                                </li>
+                            </ul>
+                            <h4>ข้อกำหนด:</h4>
+                            <ul class="liuncheck">
+                                <li>ยอดที่เหลือจะต้องชำระครบก่อนวันเดินทาง 30 วัน
+                                </li>
+                                <li>ชำระค่าแพ็คเกจเต็มจำนวนภายในเดือนที่เข้าติดต่อสอบถาม
+                                </li>
+                                <li>ส่วนลด 10% ไม่สามารถใช้ร่วมกับโปรโมชั่นหรือข้อเสนอพิเศษอื่น ๆ
+                                    ที่บริษัททัวร์อาจมีในช่วงเดียวกัน
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="toggle-btn">อ่านเงื่อนไข +</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="/static/img/homenewver/promotion/pomotion07.png" alt="โปรโมชั่น 1">
+                    <div class="card-content">
+                        <h3>ลูกค้าเก่า Gift Voucher</h3>
+                        <p><strong>ส่วนลด 20,000 บาท</strong></p>
+                        <div class="details">
+                            <h4>รายละเอียด :</h4>
+                            <ul class="liuncheck">
+                                <li>ลูกค้าเก่าของ Siam Santa จะได้รับ Gift Voucher มูลค่า 20,000 บาท
+                                    เพื่อใช้เป็นส่วนลดในการจองแพ็คเกจครั้งถัดไป</li>
+                            </ul>
+                            <h4>ข้อกำหนด:</h4>
+                            <ul class="liuncheck">
+                                <li>อนุญาตให้สยามซานต้านำภาพมารีวิวจะได้รับสิทธิ์ลด 20,000
+                                    หากไม่ได้รับลุกค้าจะได้ส่วนลดเเค่ 10,000</li>
+                                <li>ใช้ได้ภายใน 1 ปีนับจากวันที่ได้รับ</li>
+                                <li>จำนวนจำกัด 1 กรุุ๊ปสามารถใช้ได้ 1 Gift Voucher</li>
+                                <li>ไม่สามารถแลกเปลี่ยนเป็นเงินสดหรือโอนสิทธิ์ให้ผู้อื่นได้</li>
+                                <li>ชำระค่าแพ็คเกจเต็มจำนวนภายในเดือนที่เข้าติดต่อสอบถาม</li>
+                            </ul>
+                        </div>
+                        <p class="toggle-btn">อ่านเงื่อนไข +</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="sec2">
+        <div class="terms-container">
+            <div class="terms-header">
+                เงื่อนไขและข้อกำหนดของโปรโมชั่น
+                <img class="toggle-icon img_plus" src="/static/img/icon/plus-solid.svg" alt="เปิด">
+                <img class="toggle-icon img_minus" src="/static/img/icon/minus-solid.svg" alt="ปิด"
+                    style="display: none;">
+            </div>
+            <div class="terms-content">
+                <h3>1. ขอบเขตของโปรโมชั่น</h3>
+                <p>– โปรโมชั่นนี้จัดทำขึ้นโดย บริษัท สยาม ซานต้า กรุ๊ป จำกัด และมีผลบังคับใช้ตั้งแต่ [วันที่เริ่มต้น]
+                    จนถึง [วันที่สิ้นสุด] หรือจนกว่าบริษัทจะมีการเปลี่ยนแปลงเงื่อนไข</p>
+                <p>– โปรโมชั่นนี้ไม่สามารถแลกเปลี่ยนเป็นเงินสด หรือใช้ร่วมกับโปรโมชั่นอื่นได้
+                    เว้นแต่จะระบุไว้เป็นกรณีพิเศษ</p>
+
+                <h3>2.การเปลี่ยนแปลงและการยกเลิกโปรโมชั่น</h3>
+                <p>– บริษัทขอสงวนสิทธิ์ในการเปลี่ยนแปลง แก้ไข ระงับ หรือยกเลิกโปรโมชั่นโดยไม่ต้องแจ้งให้ทราบล่วงหน้า
+                    ทั้งนี้ การเปลี่ยนแปลงใดๆ จะมีผลบังคับใช้ทันทีที่มีการประกาศผ่านช่องทางทางการของบริษัท</p>
+                <p>– ในกรณีที่โปรโมชั่นมีข้อผิดพลาดทางเทคนิค หรือมีการใช้สิทธิ์โดยไม่เป็นธรรม
+                    บริษัทสามารถยกเลิกสิทธิ์ของลูกค้าในโปรโมชั่นนั้นได้โดยไม่ต้องชดเชย</p>
+
+                <h3>3.ข้อจำกัดความรับผิดชอบ</h3>
+                <p>– บริษัทจะไม่รับผิดชอบต่อความสูญเสียหรือค่าใช้จ่ายใดๆ ที่เกิดขึ้นจากการใช้โปรโมชั่น
+                    เว้นแต่จะเป็นผลมาจากความผิดพลาดโดยตรงของบริษัท</p>
+                <p>– บริษัทไม่รับผิดชอบต่อข้อผิดพลาดทางเทคนิค ระบบ หรือการสื่อสารที่อาจส่งผลต่อการใช้สิทธิ์โปรโมชั่น</p>
+
+                <h3>4.การใช้สิทธิ์โปรโมชั่น</h3>
+                <p>– ผู้ใช้สิทธิ์โปรโมชั่นต้องเป็นผู้ที่ทำรายการตรงตามเงื่อนไขที่ระบุไว้เท่านั้น</p>
+                <p>– หากพบว่ามีการใช้โปรโมชั่นโดยมิชอบ หรือฝ่าฝืนเงื่อนไข
+                    บริษัทสามารถเพิกถอนสิทธิ์และดำเนินการทางกฎหมายได้</p>
+
+                <h3>5.ข้อกำหนดอื่นๆ</h3>
+                <p>– การเข้าร่วมโปรโมชั่นนี้ถือว่าผู้ใช้สิทธิ์ยอมรับข้อกำหนดและเงื่อนไขทั้งหมดโดยไม่มีข้อโต้แย้ง</p>
+                <p>– ในกรณีมีข้อพิพาทใดๆ คำตัดสินของบริษัทถือเป็นที่สิ้นสุด</p>
+
+            </div>
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('.toggle-btn').forEach(button => {
+            const details = button.previousElementSibling;
+
+            details.style.display = 'none';
+
+            button.addEventListener('click', () => {
+                if (details.style.display === 'none') {
+                    $(details).stop().slideDown(300);
+                    button.innerHTML = 'แสดงน้อยลง -';
+                } else {
+                    $(details).stop().slideUp(300);
+                    button.innerHTML = 'อ่านเงื่อนไข +';
+                }
+            });
+        });
+
+        $(".terms-header").click(function () {
+            $(".terms-content").slideToggle();
+            $(".img_plus").toggle();
+            $(".img_minus").toggle();
+        });
+    });
+</script>
+
+</html>

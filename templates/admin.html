@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/36.0.1/classic/ckeditor.js"></script>
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>Admin เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+</head>
+
+<body>
+    <div class="logo_all">
+        <div class="con_logo_all">
+            <a href="{{ url_for('home') }}" target="_blank">
+                <img src="/static/img/homenewver/nav/logo.png" alt="Logo">
+            </a>
+            <h1>Admin Dashboard</h1>
+        </div>
+    </div>
+    <div id="dashboard-content" class="dashboard-container">
+        <aside class="sidebar">
+            <nav class="menu">
+                <p><a href="{{ url_for('admin', section='route') }}">
+                        <img src="/static/img/icon/all/planning 1.png" alt="">
+                        โปรแกรมทัวร์แนะนำ
+                    </a></p>
+                <ul class="no-bullets">
+                    <li><a href="#" class="load-form" data-section="add_route">➕ เพิ่มโปรแกรมทัวร์แนะนำ</a></li>
+                </ul>
+
+                <p><a href="{{ url_for('admin', section='jointour') }}">
+                        <img src="/static/img/icon/all/photography 1.png" alt=""> โปรแกรมทัวร์จอย
+                    </a></p>
+                <ul class="no-bullets">
+                    <li><a href="#" class="load-form" data-section="add_jointours">➕ เพิ่มโปรแกรมทัวร์จอย</a></li>
+                </ul>
+
+                <p><a href="{{ url_for('admin', section='blog') }}">
+                        <img src="/static/img/icon/all/blog 1.png" alt=""> บทความ
+                    </a></p>
+                <ul class="no-bullets">
+                    <li><a href="#" class="load-form" data-section="add_blog">➕ เพิ่มบทความ</a></li>
+                </ul>
+                <hr>
+                <p class="text_admin"><img src="/static/img/icon/all/user (1).svg" alt="">{{ user.fullName }}</p>
+                <a href="{{ url_for('logout') }}" class="logout">
+                    <img src="/static/img/icon/all/log-out 1.png" alt="">ออกจากระบบ
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="form-area" style="display: none;"></div>
+
+            {% if section == 'route' %}
+            <div id="route-section">
+                <div class="section-header">
+                    <h2>📌 โปรแกรมทัวร์แนะนำ</h2>
+                    <p class="result-count">
+                        แสดง <span>{{ filtered_count }}</span> จาก <span>{{ total_count }}</span> ผลลัพธ์
+                        | หน้า <span>{{ page }}</span> จาก <span>{{ total_count }}</span>
+                    </p>
+                </div>
+                <div class="card-grid_1">
+                    {% for item in routes %}
+                    <div class="tour-card">
+                        <img src="{{ url_for('static', filename='upload/route/main/' + item.image_url) }}"
+                            alt="{{ item.image_url }}" class="tour-img">
+                        <div class="tour-info">
+                            <div class="con_row_info">
+                                <div class="row_info">
+                                    <p><i><img class="img_icon" src="/static/img/icon/all/calendar-date.svg" alt=""></i>
+                                        {{ item.days }}</p>
+                                    <p><strong>สร้างเมื่อ :</strong>{{ item.created_at }}</p>
+                                </div>
+                                <div class="row_info">
+                                    <p><i><img class="img_icon" src="/static/img/icon/all/gps.svg" alt=""></i> {{
+                                        item.city }}</p>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <a href="#" class="btn edit edit-route" data-id="{{ item.id }}">แก้ไข</a>
+                                <a href="{{ url_for('delete_route', id=item.id) }}" class="btn delete"
+                                    onclick="return confirm('ยืนยันการลบ?')">ลบ</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="pagination">
+                    {% if page > 1 %}
+                    <a href="{{ url_for('admin', section='route', page=page-1) }}" class="page-link">ก่อนหน้า</a>
+                    {% endif %}
+                    {% for p in range(1, total_pages + 1) %}
+                    <a href="{{ url_for('admin', section='route', page=p) }}"
+                        class="page-link {% if p == page %}active{% endif %}">{{ p }}</a>
+                    {% endfor %}
+                    {% if page < total_pages %} <a href="{{ url_for('admin', section='route', page=page+1) }}"
+                        class="page-link">ถัดไป</a>
+                        {% endif %}
+                </div>
+            </div>
+
+            {% elif section == 'jointour' %}
+            <div id="jointour-section">
+                <div class="section-header">
+                    <h2>🚌 โปรแกรมทัวร์จอย</h2>
+                    <p class="result-count">
+                        แสดง <span>{{ filtered_jointours }}</span> จาก <span>{{ total_jointours }}</span> ผลลัพธ์
+                        | หน้า <span>{{ page }}</span> จาก <span>{{ total_jointours }}</span>
+                    </p>
+                </div>
+                <form method="GET" action="{{ url_for('admin') }}" class="search-form">
+                    <input type="hidden" name="section" value="jointour">
+                    <input type="text" name="q" class="search-input" placeholder="🔍 ค้นหาชื่อหรือรหัสทัวร์..."
+                        value="{{ request.args.get('q', '') }}">
+                    <button type="submit" class="search-button">ค้นหา</button>
+                </form>
+                <div class="card-grid">
+                    {% for item in jointours %}
+                    <div class="tour-card">
+                        <img src="{{ url_for('static', filename='upload/joinpackage/main/' + item.image_url) }}"
+                            alt="{{ item.name }}" class="tour-img">
+                        <div class="tour-info">
+                            <div class="con_row_info">
+                                <div class="row_info">
+                                    <p><i><img class="img_icon" src="/static/img/privertour/icon/gps.svg" alt=""></i> {{
+                                        item.city }}</p>
+                                    <p><i><img class="img_icon" src="/static/img/privertour/icon/calendar-date.svg"
+                                                alt=""></i>
+                                        {{ item.duration }}</p>
+                                </div>
+                                <div class="row_info">
+                                    <p>
+                                        <i>
+                                            <img class="airline-logo"
+                                                src="{{ url_for('static', filename='img/airline/' + item.airline + '.png') }}"
+                                                alt="{{ item.airline }}">
+                                        </i>
+                                    </p>
+                                    <p><i><img class="img_icon" src="/static/img/privertour/icon/tag-01.svg" alt=""></i>
+                                        {{ item.code }}</p>
+                                </div>
+                            </div>
+                            <hr>
+                            <h3>{{ item.name }}</h3>
+                            <p><strong>เขียนโดย :</strong>{{ item.created_by }}</p>
+                            <div class="card-actions">
+                                <a href="#" class="load-form btn edit"
+                                    data-section="edit_jointours/{{ item.id }}">แก้ไข</a>
+                                <a href="{{ url_for('delete_jointours', id=item.id) }}" class="btn delete"
+                                    onclick="return confirm('ยืนยันการลบ?')">ลบ</a>
+
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="pagination">
+                    {% if page > 1 %}
+                    <a href="{{ url_for('admin', section='jointour', page=page-1, q=request.args.get('q', '')) }}"
+                        class="page-link">ก่อนหน้า</a>
+                    {% endif %}
+
+                    {% for p in range(1, total_pages + 1) %}
+                    <a href="{{ url_for('admin', section='jointour', page=p, q=request.args.get('q', '')) }}"
+                        class="page-link {% if p == page %}active{% endif %}">{{ p }}</a>
+                    {% endfor %}
+
+                    {% if page < total_pages %} <a
+                        href="{{ url_for('admin', section='jointour', page=page+1, q=request.args.get('q', '')) }}"
+                        class="page-link">ถัดไป</a>
+                        {% endif %}
+                </div>
+
+            </div>
+
+            {% elif section == 'blog' %}
+            <div id="blog-section">
+                <div class="section-header">
+                    <h2>📝 บทความ</h2>
+                    <p class="result-count">
+                        แสดง <span>{{ filtered_blogs }}</span> จาก <span>{{ total_blogs }}</span> ผลลัพธ์
+                        | หน้า <span>{{ page }}</span> จาก <span>{{ total_pages }}</span>
+                    </p>
+                </div>
+                <div class="card-grid">
+                    {% for item in blogs %}
+                    <div class="tour-card">
+                        {% if item.image_main %}
+                        <img class="tour-img_1"
+                            src="{{ url_for('static', filename='upload/blogs/main/' + item.image_main) }}">
+                        {% else %}
+                        <img class="tour-img_1"
+                            src="{{ url_for('static', filename='upload/blogs/main/no-image.png') }}">
+                        {% endif %}
+                        <div class="tour-info">
+                            <h3>{{ item.title }}</h3>
+                            <p><i class="fa fa-user"></i> สร้างโดย: {{ item.created_by }}</p>
+                            <p><i class="fa fa-calendar"></i> สร้างเมื่อ: {{ item.created_at }}</p>
+                            <p><i class="fa fa-refresh"></i> อัปเดตล่าสุด: {{ item.updated_at }}</p>
+                            <div class="card-actions">
+                                <a href="#" class="load-form btn edit" data-section="edit_blog/{{ item.id }}">แก้ไข</a>
+                                <a href="{{ url_for('delete_blog', id=item.id) }}" class="btn delete"
+                                    onclick="return confirm('ยืนยันการลบ?')">ลบ</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="pagination">
+                    {% if page > 1 %}
+                    <a href="{{ url_for('admin', section='blog', page=page-1) }}" class="page-link">ก่อนหน้า</a>
+                    {% endif %}
+                    {% for p in range(1, total_pages + 1) %}
+                    <a href="{{ url_for('admin', section='blog', page=p) }}"
+                        class="page-link {% if p == page %}active{% endif %}">{{ p }}</a>
+                    {% endfor %}
+                    {% if page < total_pages %} <a href="{{ url_for('admin', section='blog', page=page+1) }}"
+                        class="page-link">ถัดไป</a>
+                        {% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+        </main>
+    </div>
+</body>
+<script>
+    function showFormArea(content, section) {
+        const baseSection = section.split('/')[0]; // ดึงชื่อหลัก เช่น edit_blog จาก edit_blog/1
+
+        // ซ่อนทุก section ก่อน
+        $('#route-section').hide();
+        $('#jointour-section').hide();
+        $('#blog-section').hide();
+
+        // แสดงฟอร์ม
+        $('#form-area').html(content).show();
+
+        // ตรวจสอบว่าเป็นการเพิ่มหรือแก้ไขฟอร์มหรือไม่
+        if (baseSection === 'add_route' || baseSection === 'edit_route') {
+            // ไม่ต้องแสดง route-section
+        } else if (baseSection === 'add_jointours' || baseSection === 'edit_jointours') {
+            // ไม่ต้องแสดง jointour-section
+        } else if (baseSection === 'add_blog' || baseSection === 'edit_blog') {
+            // ไม่ต้องแสดง blog-section
+        } else {
+            // กรณีเป็นการเลือกเมนูหลัก route, jointour, blog
+            if (baseSection === 'route') {
+                $('#route-section').show();
+                $('#form-area').hide(); // ไม่แสดงฟอร์ม
+            } else if (baseSection === 'jointour') {
+                $('#jointour-section').show();
+                $('#form-area').hide();
+            } else if (baseSection === 'blog') {
+                $('#blog-section').show();
+                $('#form-area').hide();
+            }
+        }
+
+        initEditors();
+    }
+
+    // โหลดฟอร์มเพิ่ม (add หรือ edit)
+    $(document).on('click', '.load-form', function (e) {
+        e.preventDefault();
+        const section = $(this).data('section');
+        showFormArea('<p>กำลังโหลดฟอร์ม...</p>', section);
+
+        $.get(`/admin/form/${section}`, function (data) {
+            showFormArea(data, section);
+        }).fail(function () {
+            showFormArea('<p style="color:red;">ไม่สามารถโหลดฟอร์มได้</p>', section);
+        });
+    });
+
+    // โหลดฟอร์มแก้ไข route โดยเฉพาะ (ปุ่ม .edit-route)
+    $(document).on('click', '.edit-route', function (e) {
+        e.preventDefault();
+        const routeId = $(this).data('id');
+        const section = 'edit_route/' + routeId;
+        showFormArea('<p>กำลังโหลดฟอร์มแก้ไข...</p>', section);
+
+        $.get(`/admin/form/edit_route/${routeId}`, function (data) {
+            showFormArea(data, section);
+        }).fail(function () {
+            showFormArea('<p style="color:red;">ไม่สามารถโหลดฟอร์มแก้ไขได้</p>', section);
+        });
+    });
+    // 🟡 CKEditor setup: เรียกหลังจากโหลดฟอร์มใหม่เท่านั้น
+    function initEditors() {
+        const editorIds = ['highlight_travel', 'highlight_shop', 'highlight_eat'];
+
+        // สร้าง CKEditor สำหรับ ID ที่ fix ไว้ก่อน
+        editorIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                ClassicEditor
+                    .create(el)
+                    .catch(error => {
+                        console.error(error);
+                    });
+            }
+        });
+
+        // ✅ สร้าง CKEditor สำหรับ detailedinfo_0, detailedinfo_1, ...
+        document.querySelectorAll('textarea[id^="headerdetailed_"]').forEach(el => {
+            ClassicEditor
+                .create(el)
+                .catch(error => {
+                    console.error(error);
+                });
+        });
+
+        document.querySelectorAll('textarea[id^="detailedinfo_"]').forEach(el => {
+            ClassicEditor
+                .create(el)
+                .catch(error => {
+                    console.error(error);
+                });
+        });
+        document.querySelectorAll('textarea[id^="meal_editor_"]').forEach(el => {
+            ClassicEditor
+                .create(el)
+                .catch(error => {
+                    console.error(error);
+                });
+        });
+        document.querySelectorAll('textarea[id^="editor_"]').forEach(el => {
+            ClassicEditor
+                .create(el)
+                .catch(error => {
+                    console.error(error);
+                });
+        });
+    }
+
+    // ✅ เรียกตอนโหลด
+    document.addEventListener('DOMContentLoaded', initEditors);
+</script>
+<script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+
+</html>

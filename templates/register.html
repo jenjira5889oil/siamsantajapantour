@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>สมัครสมาชิก เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+    <link rel="stylesheet" href="/static/css/registration.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<div class="container">
+    <div class="title">สมัครสมาชิก</div>
+    <div class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+        <form action="{{ url_for('register') }}" method="POST">
+            <div class="user-details">
+                <div class="input-box">
+                    <span class="details">ชื่อเต็ม</span>
+                    <input type="text" name="fullName" placeholder="กรุณากรอกชื่อของคุณ" required>
+                </div>
+                <div class="input-box">
+                    <span class="details">ชื่อผู้ใช้</span>
+                    <input type="text" name="username" placeholder="กรุณากรอกชื่อผู้ใช้" required>
+                </div>
+                <div class="input-box">
+                    <span class="details">อีเมล์</span>
+                    <input type="email" name="email" placeholder="กรุณากรอกอีเมล์ของคุณ" required>
+                </div>
+                <div class="input-box">
+                    <span class="details">หมายเลขโทรศัพท์</span>
+                    <input type="text" name="phone" placeholder="กรุณากรอกหมายเลขโทรศัพท์ของคุณ" required>
+                </div>
+                <div class="input-box">
+                    <span class="details">รหัสผ่าน</span>
+                    <div class="password-wrapper">
+                        <input type="password" name="password" id="password" placeholder="กรุณากรอกรหัสผ่านของคุณ"
+                            required>
+                        <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <span class="details">ยืนยันรหัสผ่าน</span>
+                    <div class="password-wrapper">
+                        <input type="password" name="confirm_password" id="confirm_password"
+                            placeholder="กรุณายืนยันรหัสผ่าน" required>
+                        <i class="fa-solid fa-eye toggle-password"
+                            onclick="togglePassword('confirm_password', this)"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="gender-details">
+                <span class="gender-title">เพศ</span>
+                <div class="category">
+                    <label for="male">
+                        <input type="radio" name="gender" id="male" value="Male">
+                        <span class="gender">ชาย</span>
+                    </label>
+                    <label for="female">
+                        <input type="radio" name="gender" id="female" value="Female">
+                        <span class="gender">หญิง</span>
+                    </label>
+                    <label for="prefer_not">
+                        <input type="radio" name="gender" id="prefer_not" value="Prefer not to say">
+                        <span class="gender">ไม่ระบุ</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="button">
+                <input type="submit" value="สมัครสมาชิก">
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+<script>
+  function togglePassword(fieldId, iconElement) {
+    const input = document.getElementById(fieldId);
+    if (input.type === "password") {
+      input.type = "text";
+      iconElement.classList.remove("fa-eye");
+      iconElement.classList.add("fa-eye-slash");
+    } else {
+      input.type = "password";
+      iconElement.classList.remove("fa-eye-slash");
+      iconElement.classList.add("fa-eye");
+    }
+  }
+</script>
+
+
+</html>

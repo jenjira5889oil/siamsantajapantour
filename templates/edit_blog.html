@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="/static/css/form_blog.css">
+<link rel="icon" href="/static/img/icon/logo.svg" type="image/svg+xml" />
+<script src="https://cdn.ckeditor.com/ckeditor5/36.0.1/classic/ckeditor.js"></script>
+<h3>✏️ แก้ไขบทความ</h3>
+
+<form action="{{ url_for('update_blog', id=blog_id) }}" method="POST" enctype="multipart/form-data">
+    <!-- ภาพปก -->
+    <label for="image">ภาพปก:</label>
+    <input type="file" name="image" id="image">
+    <input type="hidden" name="existing_cover" value="{{ blog.image_main or '' }}">
+
+    <p>ภาพปัจจุบัน:</p>
+    <img src="{{ url_for('static', filename='upload/blogs/main/' + (blog.image_main if blog.image_main else 'no-image.png')) }}"
+         width="120">
+
+    <label for="title">ชื่อบทความ:</label>
+    <input type="text" name="title" id="title" value="{{ blog.title }}" required>
+
+    <label for="category">หมวดหมู่:</label>
+    <select name="category" id="category">
+        {% for option in ['ซานต้าพากิน', 'ซานต้าพาเที่ยว', 'ซานต้าพาพักผ่อน', 'ซานต้าพาช้อป', 'ซานต้าพามู','ซานต้าพาทำธุรกิจ', 'ซานต้าพารู้'] %}
+            <option value="{{ option }}" {% if blog.category == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="intro">รายละเอียดเบื้องต้น:</label>
+    <textarea name="intro" id="editor_intro">{{ blog.intro | safe }}</textarea>
+
+    <!-- วนลูป 10 บทความย่อย -->
+    {% for i in range(1, 11) %}
+    <div class="article-detail-block">
+        <h5>บทความย่อย {{ i }}</h5>
+
+        {% if blog['image_url_' ~ i] %}
+            <p>ภาพเดิม:</p>
+            <img src="{{ url_for('static', filename='upload/blogs/indetail/' + blog['image_url_' ~ i]) }}"
+                 width="120">
+        {% endif %}
+
+        <label>รูปภาพประกอบ:</label>
+        <input type="file" name="image_url_{{ i }}">
+        <input type="hidden" name="existing_img_{{ i }}" value="{{ blog['image_url_' ~ i] or '' }}">
+
+        <label>หัวข้อย่อย:</label>
+        <input type="text" name="sub_title_{{ i }}" value="{{ blog['sub_title_' ~ i] or '' }}">
+
+        <label>รายละเอียด:</label>
+        <textarea id="editor_{{ i }}" name="sub_content_{{ i }}">{{ blog['sub_content_' ~ i] or '' }}</textarea>
+    </div>
+    {% endfor %} 
+        <label>🔍 สรุปเนื้อหาบทความ:</label>
+        <textarea name="summamy" id="editor_summamy">{{ blog.summamy or '' }}</textarea>
+
+    <button type="submit">อัปเดตบทความ</button>
+</form>
+
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#editor'))
+            .catch(error => {
+                console.error(error);
+            });
+    </script>

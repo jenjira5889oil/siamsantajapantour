@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/privatetourpackages.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>โปรแกรมเที่ยวญี่ปุ่น เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+    <section id="banner">
+        <div class="banner-background">
+            <img src="/static/img/homenewver/privatetour/bg_privatetour_pk.jpg" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>โปรแกรมเที่ยวญี่ปุ่น</h1>
+            <p>จัดโปรแกรมทัวร์อย่างอิสระ ทุกสไตล์การเที่ยว ครบจบในทริปเดียว</p>
+        </div>
+    </section>
+    <section id="section1">
+        <div class="con_link">
+            <p><a class="text_con_link" href="{{ url_for('home') }}">หน้าเเรก</a>/<a class="text_con_link_active"
+                    href="{{ url_for('privatetourpackages') }}"> โปรแกรมเที่ยวญี่ปุ่น</a></p>
+        </div>
+        <h2 class="header_sec1">ค้นพบโปรแกรมแนะนำที่ดีที่สุดไปเที่ยว <span>ประเทศญี่ปุ่น</span></h2>
+        <form method="get" action="{{ url_for('privatetourpackages') }}" class="filter-form">
+            <div class="filter-controls">
+                <span class="result-count">
+                    แสดง {{ displayed_count }} จาก {{ filtered_count }} ทั้งหมด
+                </span>
+                <select name="city" class="filter-select">
+                    <option value="">เมืองทั้งหมด</option>
+                    {% for city_option in cities %}
+                    <option value="{{ city_option }}" {% if request.args.get('city')==city_option %}selected{% endif %}>
+                        {{ city_option }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <select name="duration" class="filter-select">
+                    <option value="">จำนวนวัน</option>
+                    {% for day in durations %}
+                    <option value="{{ day }}" {% if request.args.get('duration')==day|string %}selected{% endif %}>{{
+                        day }}</option>
+                    {% endfor %}
+                </select>
+
+                <select name="category" class="filter-select">
+                    <option value="">ประเภททริป</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if request.args.get('category')==cat %}selected{% endif %}>
+                        {{ cat }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="btn search-btn">ค้นหา</button>
+                <a href="{{ url_for('privatetourpackages') }}" class="btn reset-btn">รีเซ็ต</a>
+            </div>
+        </form>
+        <div class="con_routes">
+            {% for chinaroute in chinaroutes %}
+            <a href="{{ url_for('view_route', programcode=chinaroute.get('programcode')) }}" class="package-info">
+                {% if chinaroute.get('image_url') %}
+                <img src="{{ url_for('static', filename='upload/route/main/' + chinaroute.get('image_url')) }}"
+                    alt="Package Image">
+                {% endif %}
+                <div class="con_row1_chinaroutes">
+                    <div class="row1_chinaroutes">
+                        <div>
+                            <img src="/static/img/privertour/icon/gps.svg">
+                            <p>{{ chinaroute.get('city', 'ไม่ระบุ') }}</p>
+                        </div>
+                        <div>
+                            <img src="/static/img/privertour/icon/check-verified.svg">
+                            <p>{{ chinaroute.get('Category', 'ไม่ระบุ') }}</p>
+                        </div>
+                    </div>
+                    <div class="row1_chinaroutes">
+                        <div>
+                            <img src="/static/img/privertour/icon/calendar-date.svg">
+                            <p>{{ chinaroute.get('duration', '-') }}</p>
+                        </div>
+                        <div>
+                            <img src="/static/img/privertour/icon/tag-01.svg">
+                            <p>{{ chinaroute.get('programcode', '-') }}</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% else %}
+            <p>ยังไม่มีแพ็กเกจทัวร์</p>
+            {% endfor %}
+
+        </div>
+        <div class="pagination">
+            {% if total_pages > 1 %}
+
+            {% set group_size = 3 %}
+            {% set group_index = (current_page - 1) // group_size %}
+            {% set start_page = group_index * group_size + 1 %}
+            {% set end_page = start_page + group_size - 1 %}
+            {% if end_page > total_pages %}
+            {% set end_page = total_pages %}
+            {% endif %}
+
+            {# ลูกศรย้อนกลุ่ม #}
+            {% if start_page > 1 %}
+            <a
+                href="{{ url_for('privatetourpackages', page=start_page - 1, city=request.args.get('city'), duration=request.args.get('duration'), category=request.args.get('category')) }}">&laquo;</a>
+            {% endif %}
+
+            {# แสดงเลขหน้ากลุ่มปัจจุบัน #}
+            {% for page_num in range(start_page, end_page + 1) %}
+            <a href="{{ url_for('privatetourpackages', page=page_num, city=request.args.get('city'), duration=request.args.get('duration'), category=request.args.get('category')) }}"
+                class="{% if page_num == current_page %}active{% endif %}">
+                {{ page_num }}
+            </a>
+            {% endfor %}
+
+            {# ลูกศรถัดไปกลุ่ม #}
+            {% if end_page < total_pages %} <a
+                href="{{ url_for('privatetourpackages', page=end_page + 1, city=request.args.get('city'), duration=request.args.get('duration'), category=request.args.get('category')) }}">
+                &raquo;</a>
+                {% endif %}
+
+                {% endif %}
+        </div>
+
+
+    </section>
+    <section id="section2">
+        <div class="row_text1">
+            <p class="header_col_sec2">เที่ยวญี่ปุ่นเมือง<span>แนะนำสุดฮิต</span></p><img
+                src="/static/img/privertour/icon/route_1.svg" alt="route_1">
+        </div>
+        <div class="con_row_text">
+            <div class="row_text">
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Tokyo') }}"><img
+                        src="/static/img/homenewver/nav/logo1.png">โตเกียว</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Nikko') }}"><img
+                        src="/static/img/homenewver/nav/logo2.png">นิกโก้</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Hakuba') }}"><img
+                        src="/static/img/homenewver/nav/logo3.png">ฮาคุบะ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Osaka') }}"><img
+                        src="/static/img/homenewver/nav/logo4.png">โอซาก้า</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Hiroshima') }}"><img
+                        src="/static/img/homenewver/nav/logo5.png">ฮิโรชิมะ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Shirakawa-go') }}"><img
+                        src="/static/img/homenewver/nav/logo6.png">ชิราคาวาโกะ</a>
+            </div>
+            <div class="row_text">
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Hokkaido') }}"><img
+                        src="/static/img/homenewver/nav/logo7.png">ฮอกไกโด</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Okinawa') }}"><img
+                        src="/static/img/homenewver/nav/logo8.png">โอกินาวา</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Universal') }}"><img
+                        src="/static/img/homenewver/nav/logo9.png">ยูนิเวอร์แซล</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Nagoya') }}"><img
+                        src="/static/img/homenewver/nav/logo10.png">นาโกย่า</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Nara') }}"><img
+                        src="/static/img/homenewver/nav/logo11.png">นารา</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Disneyland') }}"><img
+                        src="/static/img/homenewver/nav/logo12.png">ดิสนี่ย์แลนด์</a>
+            </div>
+            <div class="row_text">
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Fukuoka') }}"><img
+                        src="/static/img/homenewver/nav/logo13.png">ฟุกุโอกะ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Kobe') }}"><img
+                        src="/static/img/homenewver/nav/logo14.png">โกเบ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Legoland') }}"><img
+                        src="/static/img/homenewver/nav/logo15.png">เลโกแลนด์</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Sendai') }}"><img
+                        src="/static/img/homenewver/nav/logo16.png">เซนได</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Kamikochi') }}"><img
+                        src="/static/img/homenewver/nav/logo17.png">คามิโกจิ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Skiresort') }}"><img
+                        src="/static/img/homenewver/nav/logo18.png">สกีรีสอร์ท</a>
+            </div>
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+</body>
+
+</html>

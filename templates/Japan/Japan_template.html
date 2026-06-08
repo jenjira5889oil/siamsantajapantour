@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/privatetourpackages.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>{{ city_th_name }} - เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+    {% block content %}
+    <section id="banner">
+        <div class="banner-background">
+            <img src="/static/img/world/{{ img_filename_bg }}" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>{{ city_th_name }}</h1>
+            <p>จัดโปรแกรมทัวร์อย่างอิสระ ทุกสไตล์การเที่ยว ครบจบในทริปเดียว</p>
+        </div>
+    </section>
+
+    <section id="section1">
+        <div class="con_link">
+            <p>
+                <a class="text_con_link" href="{{ url_for('home') }}">หน้าเเรก</a> /
+                <a class="text_con_link_active" href="{{ request.path }}">
+                    ประเทศ{{ city_th_name }}
+                </a>
+            </p>
+        </div>
+
+        <div class="row_sec1_textphoto">
+            <div class="row_sec1_textphoto_1">
+                <div class="col1_textphoto">
+                    <img src="/static/img/world/{{ img_filename }}" alt="{{ country_th_name }}">
+                </div>
+                <div class="col2_textphoto">
+                    <h2>{{ city_th_name }}น่าเที่ยวแค่ไหน</h2>
+                    <strong>{{ description0 }}</strong>
+                    <p>{{ description1 }}</p>
+                    <br>
+                    <p>{{ description2 }}</p>
+                    <div class="textphoto_contact">
+                        <p><strong>*กรณีมีสมาชิกหรือจำนวนวันเดินทางมากกว่านั้นรบกวนสอบถาม</strong></p>
+                        <a href="https://page.line.me/531seryk?oat_content=url&openQrModal=true" target="_blank">
+                            <img src="/static/img/homenewver/icon/all/world/1.png" alt="line">
+                        </a>
+                        <a href="https://www.facebook.com/siamsantajapantour" target="_blank">
+                            <img src="/static/img/homenewver/icon/all/world/2.png" alt="messenger">
+                        </a>
+                        <a href="tel:%20+66842421424">
+                            <img src="/static/img/homenewver/icon/all/world/3.png" alt="tel">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header_routes">
+            <h2>แพลนท่องเที่ยวยอดนิยม <span>{{ city_th_name }}</span></h2>
+        </div>
+
+        <div class="con_routes">
+            {% if routes %}
+            {% for chinaroute in routes %}
+            <a href="{{ url_for('view_route', programcode=chinaroute.get('programcode')) }}" class="package-info">
+                {% if chinaroute.get('image_url') %}
+                <img src="{{ url_for('static', filename='upload/route/main/' + chinaroute.get('image_url')) }}"
+                    alt="Package Image">
+                {% endif %}
+                <div class="con_row1_chinaroutes">
+                    <div class="row1_chinaroutes">
+                        <div>
+                            <img src="/static/img/privertour/icon/gps.svg">
+                            <p>{{ chinaroute.get('city', 'ไม่ระบุ') }}</p>
+                        </div>
+                        <div>
+                            <img src="/static/img/privertour/icon/check-verified.svg">
+                            <p>{{ chinaroute.get('Category', 'ไม่ระบุ') }}</p>
+                        </div>
+                    </div>
+                    <div class="row1_chinaroutes">
+                        <div>
+                            <img src="/static/img/privertour/icon/calendar-date.svg">
+                            <p>{{ chinaroute.get('duration', '-') }}</p>
+                        </div>
+                        <div>
+                            <img src="/static/img/privertour/icon/tag-01.svg">
+                            <p>{{ chinaroute.get('programcode', '-') }}</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+            {% else %}
+            <p>ยังไม่มีแพ็กเกจทัวร์</p>
+            {% endif %}
+        </div>
+
+
+        <div class="pagination">
+            {% if total_pages > 1 %}
+            {% set group_size = 3 %}
+            {% set group_index = (current_page - 1) // group_size %}
+            {% set start_page = group_index * group_size + 1 %}
+            {% set end_page = start_page + group_size - 1 %}
+            {% if end_page > total_pages %}
+            {% set end_page = total_pages %}
+            {% endif %}
+
+            {% if start_page > 1 %}
+            <a href="{{ url_for('show_country_page', city_name=city_name, page=start_page - 1) }}">&laquo;</a>
+            {% endif %}
+
+            {% for page_num in range(start_page, end_page + 1) %}
+            <a href="{{ url_for('show_country_page', city_name=city_name, page=page_num) }}"
+                class="{% if page_num == current_page %}active{% endif %}">
+                {{ page_num }}
+            </a>
+            {% endfor %}
+
+            {% if end_page < total_pages %} <a
+                href="{{ url_for('show_country_page', city_name=city_name, page=end_page + 1) }}">&raquo;</a>
+                {% endif %}
+                {% endif %}
+        </div>
+    </section>
+    {% endblock %}
+
+    <div class="container_3">
+        <div class="content_sec3">
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active"
+                        onclick="showContent_sec3('button1', this)">เงื่อนไขการให้บริการ</button>
+                    <button class="tab-btn" onclick="showContent_sec3('button2', this)">วิธีการจอง</button>
+                    <button class="tab-btn" onclick="showContent_sec3('button3', this)">เงื่อนไขการยกเลิก</button>
+                    <button class="tab-btn" onclick="showContent_sec3('button4', this)">รายละเอียดเพิ่มเติม</button>
+                </div>
+            </div>
+
+            <div class="content_sec3_2" id="button1">
+                <div class="content_sec3_3">
+                    <div class="container_text_3">
+                        <h1>เงื่อนไขการให้บริการรถเช่าส่วนตัวพร้อมคนขับกับสยามซานต้า</h1>
+                        <ul>ในการใช้บริการรถเช่าเที่ยวญี่ปุ่นแบบส่วนตัวพร้อมคนขับ มีเงื่อนไขต่าง ๆ
+                            ดังต่อไปนี้
+                            <li>1. ให้บริการวันละ 12 ชั่วโมง โดยนับจากเวลานัดหมาย เช่นนัดเวลา 08:00 น.
+                                แต่ออกรถเวลา
+                                09:00 น.
+                                การให้บริการจะนับตั้งแต่ 08:00 น. และจะสิ้นสุดลงในเวลาไม่เกิน 20:00 น.
+                                แม้จะยังไม่ครบ 12
+                                ชั่วโมงก็ตาม</li>
+                            <li>2. ให้บริการในแต่ละวันไม่เกิน 21:00 น. โดยไม่นับจำนวนชั่วโมง</li>
+                            <li>3. ระยะทางที่ให้บริการวันละไม่เกิน 400 กิโลเมตร</li>
+                        </ul>
+                    </div>
+                    <div class="container_text_3">
+                        <p>(การจำกัดระยะทางและเวลาให้บริการในแต่ละวันไว้
+                            เพื่อไม่ให้ลูกค้าและพนักงานขับเหนื่อยล้ากับการเดินทางมากเกินไป
+                            โดยเฉพาะพนักงานขับรถจำเป็นต้องพักผ่อนอย่างเพียงพอ
+                            เพื่อให้ร่างกายพร้อมที่จะให้บริการลูกค้าในวันถัดไป
+                            หรือหากในแต่ละวันนั่งรถระยะทางไกลโอกาสในการเที่ยวชมสถานที่ต่างๆ จะลดน้อยลงไป)
+                        </p>
+                        <p><strong>หมายเหตุ</strong></p>
+                        <p>กรณีใช้รถเกินเงื่อนไขในแต่ละวัน คนขับรถจะแจ้งให้ลูกค้าทราบก่อนทุกครั้ง
+                            เพื่อให้ลูกค้าได้พิจารณา และต้องขึ้นกับความสมัครใจของคนขับรถด้วย
+                            แม้บริการบริการของลูกค้าจะสิ้นสุดลงวันนี้
+                            ในวันถัดไปคนขับอาจต้องไปให้บริการลูกค้าท่านอื่นต่อ
+                            ดังนั้นคนขับต้องได้รับการพักผ่อนอย่างเพียงพอ</p>
+                    </div>
+                    <div class="container_text_3_1">
+                        <ul>
+                            <li>4. ลูกค้าใหม่จะไม่สามารถเลือกคนขับ
+                                แต่เลือกได้ว่าต้องการคนขับไทยหรือญี่ปุ่นหรือชาติอื่น</li>
+                            <li>5. งดรับประทานอาหาร และเครื่องดื่มในรถ ยกเว้นน้ำดื่ม และนมสำหรับเด็ก</li>
+                            <li>6. งดนำสิ่งของผิดกฎหมายอย่างเช่น อาวุธ สารเสพติด มีด กรรไกร
+                                ไม่ว่าจะใส่ไว้ในกระเป๋าเดินทางหรือกระเป๋าใส่ของใช้ส่วนตัว</li>
+                            <li>7. เมื่อขึ้นมาบนรถแล้วจะต้องรัดเข็มขัดทุกที่นั่ง</li>
+                            <li>8. เด็กเล็กอายุไม่เกิน 3 ขวบต้องนั่งเบาะพิเศษ Car chilld Seat</li>
+                            <li>9. เด็กอายุ 4-6 ขวบต้องนั่งเบาะพิเศษแบบ Junior Seat</li>
+                            <li>10. ก่อนรถออกผู้โดยสารทุกท่านจะต้องนั่งประจำที่และรัดเข็มขัด</li>
+                            <li>11. ไม่ลุกจากที่นั่งเมื่อรถเคลื่อนตัวแล้ว</li>
+                            <li>12. หากไม่ปฏิบัติตามคำแนะนำด้านความปลอดภัย
+                                พนักงานขับรถก็จะรอจนกว่าผู้โดยสารจะดำเนินการเรียบร้อยจึงจะออกเดินทางต่อไป
+                            </li>
+                            <li>13. แม้จะเสียเวลาโดยรวม ไม่ว่าสาเหตุใด
+                                จะไม่มีการใช้ความเร็วเกินกว่าที่กฎหมายกำหนดหากไม่มีป้ายจำกัดความเร็วจะใช้ความเร็วได้ไม่เกิน
+                                60 กิโลเมตรต่อชั่วสำหรับทางธรรมดาซึ่งจะมีป้ายจำกัดความเร็วไว้เช่น 30 40 50
+                                ซึ่งต้องขับตามป้ายจำกัดความเร็ว และ 80 – 120 กิโลเมตรต่อชั่วโมงสำหรับทางด่วน
+                                ซึ่งทางด่วนแต่ละสายใช้ความเร็วได้ไม่เท่ากัน ขึ้นกับสภาพถนน
+                                สภาพภูมิอากาศในขณะนั้น
+                                โดยจะมีป้ายกำกับความเร็วไว้อย่างชัดเจน
+                                หากไม่มีป้ายกำกับไว้จะใช้ความเร็วได้ไม่เกิน
+                                80 กิโลเมตรต่อชั่วโมง</li>
+                            <li>14.ทางแยกต่าง ๆ ที่มีสัญญาณไฟจะไม่มีเลี้ยวซ้ายผ่านตลอดแบบไทย
+                                ยกเว้นบางแยกเท่านั้นซึ่งจะมีป้ายกำกับชัดเจนหรือมีเกาะกลางระหว่างทางหลักกัลทางที่จะเลี้ยวไปอย่างชัดเจน
+                            </li>
+                            <li>15.
+                                เมื่อมีคนข้ามถนนต้องรอให้คนข้ามผ่านไปแล้วอย่างปลอดภัยเท่านั้นรถจึงจะเคลื่อนผ่านทางม้าลายได้
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="fade-bottom"></div>
+                <button class="read-more-btn" id="read-more-btn-button1"
+                    onclick="toggleExpand('button1')">ดูเงื่อนไขทั้งหมด +</button>
+
+            </div>
+            <div class="content_sec3_2" id="button2" style="display: none;">
+                <div class="content_sec3_3">
+                    <div class="container_text_3">
+                        <h1>วิธีการจองและลำดับการจองรถเช่าพร้อมคนขับ</h1>
+                        <ul>
+                            <li>1. ลูกค้าแจ้งจำนวนผู้โดยสาร พื้นที่ใช้บริการ และวันที่ใช้บริการ</li>
+                            <li>2. บริษัทฯ ทำการเสนอราคา</li>
+                            <li>3. ลูกค้าชำระเงินมัดจำ</li>
+                            <li>4. บริษัทฯ แจ้งชื่อและวิธีการติดต่อนัดหมายกับพนักงานขับรถ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="content_sec3_2" id="button3" style="display: none;">
+                <div class="content_sec3_3">
+                    <div class="container_text_3">
+                        <h1>เงื่อนไขการยกเลิกการจองและคืนเงิน</h1>
+                        <p>
+                            กรณีลูกค้ายกเลิก อาจมีผลกระทบต่อการทำงาน เนื่องจาก
+                            เมื่อเราได้รับการจองจากลูกค้าก็จะต้องจัดหาคนขับและเตรียมความพร้อมของรถไว้ให้เหมาะสมกับจำนวนลูกค้า
+                            เส้นทางที่เดินทาง เพื่อความสะดวกของกลุ่มลูกค้า
+                            ดังนั้นในช่วงของการท่องเที่ยวจะมีลูกค้าเข้ามาใช้บริการเป็นจำนวนมาก
+                            พนักงานประจำของบริษัทอาจไม่เพียงพอจึงต้องจัดหาจากภายนอกมาช่วยเสริมบริการ
+                            โดยเราได้ผ่านขั้นตอนการขั้นกรองมาตรฐานก่อนอย่างละเอียดตามเกณฑ์ของบริษัทแล้ว
+                            หากถูกยกเลิกทางเราจะต้องจ่ายชดเชยค่าเสียโอกาสให้แก่คนขับในการที่มารับงานเสริมในช่วงนั้น
+                            ดังนั้นจำต้องมีหลักเกณฑ์เกี่ยวกับการยกเลิกการจองไว้
+                            เพื่อให้ผู้เช่าได้ทำความเข้าใจก่อนเช่ารถส่วนตัวพร้อมคนขับ ดังนี้
+                        </p>
+                        <ul>
+                            <li>1. ยกเลิก 30 วันขึ้นไป หากลูกค้าแจ้งยกเลิก ก่อนถึงวันใช้บริการ 30 วันขึ้นไป
+                                ลูกค้าจะได้รับเงินมัดจำคืน 100% แบบไม่มีเงื่อนไขภายใน 24
+                                ชั่วโมงหลังจากทางเรารับทราบการบอกเลิก</li>
+                            <li>2. ยกเลิก 15 – 29 วัน หากลูกค้าแจ้งเลิกก่อนถึงวันใช้บริการ 15 – 29
+                                วันก่อนถึงวันใช้บริการ จะได้รับเงินคืนครึ่งหนึ่งของยอดเงินมัดจำ หรือคืนเพียง
+                                50%
+                            </li>
+                            <li>3. ยกเลิก 7 – 14 วัน หากลูกค้าแจ้งยกเลิก 7 – 14 วัน จะไม่ได้รับเงินคืน
+                                แต่จะสามารถเลื่อนการเดินออกไปได้</li>
+                            <li>4. ยกเลิก 0 – 6 วัน หากลูกค้าแจ้งยกเลิกก่อนใช้บริการ 0 – 6
+                                วันจะไม่ได้รับเงินค่ามัดคืน และเลื่อนการเดินทางไม่ได้
+                                กรณีมีเหตุหลายอย่างที่จะไม่คืนเงินค่ามัดจำ
+                                เพราะอาจจะมีค่าใช้จ่ายบางอย่างที่ได้ชำระไว้แล้วไม่สามารถขอคืนได้</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="fade-bottom"></div>
+                <button class="read-more-btn" id="read-more-btn-button3"
+                    onclick="toggleExpand('button3')">ดูเงื่อนไขทั้งหมด +</button>
+
+            </div>
+            <div class="content_sec3_2" id="button4" style="display: none;">
+                <div class="content_sec3_3">
+                    <div class="container_text_3">
+                        <ul>
+                            <li>– ให้บริการรถตามจำนวนที่นั่งรถที่เพียงพอเท่านั้น
+                                ไม่สามารถเสริมได้เนื่องจากความปลอดภัยของผู้เดินทาง</li>
+                            <li>– กรุณาเตรียมสัมภาระให้พอดีกับขนาดรถที่เลือก
+                                เนื่องจากบางรุ่นมีที่วางสัมภาระในจำนวนจำกัด</li>
+                            <li>– บริการรถเช่าส่วนตัวตามจำนวนสมาชิกที่แจ้งจองเท่านั้น </li>
+                            <li>– ไม่มีการบังคับค่าทิปพนักงานขับ ไม่มีการบังคับจุดจอดซื้อของ</li>
+                            <li>– ค่าบริการเมื่อตกลงเช่ารถส่วนตัวพร้อมคนขับแล้ว
+                                จะครอบคลุมค่าใช้จ่ายเกี่ยวกับการเดินทางทั้งหมด อาทิเช่น ค่าน้ำมัน ค่าทางด่วน
+                                ค่าผ่านทาง ค่าที่จอดรถ(ถ้ามี) เป็นต้น</li>
+                            <li>– มีประกันการเดินทางครอบคลุมทุกท่านที่ร่วมทริป ตลอดการเดินทางกับเรา</li>
+                            <li>– พนักงานขับสามารถช่วยเหลือในเรื่องของการยกสัมภาระได้ในบางครั้งเท่านั้น
+                                เนื่องจากบางสถานที่คนขับไม่สามารถลงได้รถได้ ต้องเฝ้ารถตลอดเวลา</li>
+                            <li>– พนักงานขับรถของสยามซานต้า สามารถให้คำแนะเกี่ยวกับอาหารการกิน
+                                สถานที่ท่องเที่ยว
+                                แหล่งช้อปปิ้ง และเกร็ดความรู้ประเทศญี่ปุ่นได้เบื้องต้นเท่านั้น
+                                หากคุณลูกค้าต้องการทราบข้อมูลเชิงลึกเฉพาะเรื่อง
+                                สามารถปรึกษาเพิ่มเติมได้ที่แอดมิน
+                                หรือพิจารณาจ้างไกด์นำเที่ยวผู้เชี่ยวชาญกับเราได้เช่นกัน
+                                <strong>**กรุณาอ่านรายละเอียดเงื่อนไขการให้บริการรถเช่าส่วนตัวพร้อมคนขับกับสยามซานต้า</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="fade-bottom"></div>
+                <button class="read-more-btn" id="read-more-btn-button4"
+                    onclick="toggleExpand('button4')">ดูเงื่อนไขทั้งหมด +</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="section2">
+        <div class="row_text1">
+            <p class="header_col_sec2">เที่ยวญี่ปุ่นเมือง<span>แนะนำสุดฮิต</span></p><img
+                src="/static/img/privertour/icon/route_1.svg" alt="route_1">
+        </div>
+        <div class="con_row_text">
+            <div class="row_text">
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Tokyo') }}"><img
+                        src="/static/img/homenewver/nav/logo1.png">โตเกียว</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Nikko') }}"><img
+                        src="/static/img/homenewver/nav/logo2.png">นิกโก้</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Hakuba') }}"><img
+                        src="/static/img/homenewver/nav/logo3.png">ฮาคุบะ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Osaka') }}"><img
+                        src="/static/img/homenewver/nav/logo4.png">โอซาก้า</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Hiroshima') }}"><img
+                        src="/static/img/homenewver/nav/logo5.png">ฮิโรชิมะ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Shirakawa-go') }}"><img
+                        src="/static/img/homenewver/nav/logo6.png">ชิราคาวาโกะ</a>
+            </div>
+            <div class="row_text">
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Hokkaido') }}"><img
+                        src="/static/img/homenewver/nav/logo7.png">ฮอกไกโด</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Okinawa') }}"><img
+                        src="/static/img/homenewver/nav/logo8.png">โอกินาวา</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Universal') }}"><img
+                        src="/static/img/homenewver/nav/logo9.png">ยูนิเวอร์แซล</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Nagoya') }}"><img
+                        src="/static/img/homenewver/nav/logo10.png">นาโกย่า</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Nara') }}"><img
+                        src="/static/img/homenewver/nav/logo11.png">นารา</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Disneyland') }}"><img
+                        src="/static/img/homenewver/nav/logo12.png">ดิสนี่ย์แลนด์</a>
+            </div>
+            <div class="row_text">
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Fukuoka') }}"><img
+                        src="/static/img/homenewver/nav/logo13.png">ฟุกุโอกะ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Kobe') }}"><img
+                        src="/static/img/homenewver/nav/logo14.png">โกเบ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Legoland') }}"><img
+                        src="/static/img/homenewver/nav/logo15.png">เลโกแลนด์</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Sendai') }}"><img
+                        src="/static/img/homenewver/nav/logo16.png">เซนได</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Kamikochi') }}"><img
+                        src="/static/img/homenewver/nav/logo17.png">คามิโกจิ</a>
+                <a class="btn city-btn" href="{{ url_for('show_country_page', city_name='Skiresort') }}"><img
+                        src="/static/img/homenewver/nav/logo18.png">สกีรีสอร์ท</a>
+            </div>
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+</body>
+<script src="/static/js/carprivate.js"></script>
+
+</html>

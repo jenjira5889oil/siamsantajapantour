@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/view_route_redesign.css">
+    <link rel="stylesheet" href="/static/css/view_chinaroute.css">
+    <!-- Keep original for specific components if needed, but redesigned one should override -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>{{ chinaroute.city }} - SIAMSANTA JAPAN TOUR</title>
+    <!-- Override specific styles to ensure redesign takes precedence -->
+    <style>
+        /* Ensure banner matches redesign */
+        #banner {
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 0;
+        }
+
+        /* Hide old sections if they leak through */
+        #section1,
+        #sec3 {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+
+    <section id="banner">
+        <div class="banner-background">
+            <img src="/static/img/homenewver/privatetour/bg_privatetour_pk.jpg" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>โปรแกรมเที่ยวญี่ปุ่น</h1>
+            <p>จัดโปรแกรมทัวร์อย่างอิสระ ทุกสไตล์การเที่ยว ครบจบในทริปเดียว</p>
+        </div>
+    </section>
+
+    <div class="main-container">
+        <!-- Breadcrumb -->
+        <div class="con_link">
+            <a href="{{ url_for('home') }}">หน้าแรก</a> /
+            <a href="{{ url_for('privatetourpackages') }}">โปรแกรมเที่ยวญี่ปุ่น</a> /
+            <span>{{ chinaroute.city or 'ไม่ระบุ' }}</span> /
+            <span style="color: var(--primary-color);">{{ chinaroute.programcode }}</span>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="tour-hero">
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='upload/route/main/' + chinaroute.image_url) }}"
+                    alt="โปรแกรมญี่ปุ่น">
+            </div>
+            <div class="hero-info">
+                <div class="hero-header">
+                    <div style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">Code: {{ chinaroute.programcode
+                        }}</div>
+                    <h1>{{ chinaroute.city }}</h1>
+                </div>
+
+                <div class="hero-tags">
+                    <div class="tag">
+                        <img src="/static/img/privertour/icon/gps.svg" alt="gps">
+                        {{ chinaroute.city }}
+                    </div>
+                    <div class="tag">
+                        <img src="/static/img/privertour/icon/calendar-date.svg" alt="date">
+                        {{ chinaroute.duration }}
+                    </div>
+                    <div class="tag">
+                        <img src="/static/img/privertour/icon/Icon.png" alt="Icon">
+                        {{ chinaroute.Category }}
+                    </div>
+                </div>
+
+                <!-- Highlights -->
+                <div class="highlights-box">
+                    <h3>ไฮไลท์ทัวร์ (Highlights)</h3>
+                    <div class="highlight-grid">
+                        {% set highlights = [
+                        ('เที่ยว', chinaroute.highlight_travel),
+                        ('ช้อป', chinaroute.highlight_shop),
+                        ('กิน', chinaroute.highlight_eat),
+                        ('พัก', chinaroute.highlight_rest)
+                        ] %}
+                        {% for title, content in highlights %}
+                        <div class="highlight-item">
+                            <img src="/static/img/privertour/icon/check-square-broken.svg" alt="check" width="20">
+                            <div>
+                                <strong>{{ title }}:</strong> {{ content | safe }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="hero-actions">
+                    <a href="{{ chinaroute.download_link }}" class="btn-primary" target="_blank">
+                        <!-- File Icon CSS/SVG could go here -->
+                        ดาวน์โหลดเอกสารโปรแกรม (PDF)
+                    </a>
+
+                    <div class="contact-icons">
+                        <a href="https://lin.ee/zNMjfCh" target="_blank">
+                            <img src="/static/img/icon/line.svg" alt="line">
+                        </a>
+                        <a href="https://www.facebook.com/siamsantatravels" target="_blank">
+                            <img src="/static/img/privertour/icon/messenger_3536483 1.svg" alt="facebook">
+                        </a>
+                    </div>
+                </div>
+
+                <div style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">
+                    ติดต่อสอบถาม: 02-077-5067, 090-2422-9899,061-549-2241
+                </div>
+            </div>
+        </div>
+
+        <!-- Itinerary Section -->
+        <div class="section-title">
+            รายละเอียดโปรแกรม <span>Itinerary</span>
+        </div>
+
+        <div class="timeline">
+            {% for i in range(1, 16) %}
+            {% set header = chinaroute['headerdetailed_' ~ i] %}
+            {% set detail = chinaroute['detailedinfo_' ~ i] %}
+            {% if header or detail %}
+            <div class="program-item">
+                <div class="program-header {% if loop.first %}active{% endif %}" onclick="toggleDetails(this)">
+                    <h2>{{ header | safe }}</h2>
+                    <span class="toggle-icon">{% if loop.first %}-{% else %}+{% endif %}</span>
+                </div>
+                <div class="program-details {% if loop.first %}show{% endif %}">
+                    <div class="detailedinfo">
+                        {{ detail | safe }}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="section-title">
+            รูปภาพประกอบการเดินทาง
+        </div>
+        <p style="color: #666; margin-bottom: 1rem;">กดค้างที่รูปเพื่อดูเครดิตรูปภาพ</p>
+
+        <div class="gallery-grid">
+            {% for i in range(1, 16) %}
+            {% set picturename = chinaroute.get('picturename_' ~ i) %}
+            {% set headerpicture = chinaroute.get('headerpicture_' ~ i) %}
+            {% set photocredit = chinaroute.get('photocredit_' ~ i) %}
+
+            {% if picturename or headerpicture or photocredit %}
+            <div class="gallery-card">
+                <img src="{{ url_for('static', filename='upload/route/indetail/' ~ picturename) }}"
+                    alt="{{ headerpicture }}" loading="lazy">
+                <div class="gallery-overlay">
+                    {% if headerpicture %}
+                    <h3>{{ headerpicture }}</h3>
+                    {% endif %}
+                    {% if photocredit %}
+                    <a href="{{ photocredit }}" target="_blank" style="color: #eee; font-size: 0.8rem;">Credit</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Terms & Conditions Tabs -->
+        <div class="tabs-wrapper">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="openTab(event, 'tab-cond')">เงื่อนไขและรายละเอียด</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-inc')">อัตราค่าบริการรวม</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-exc')">อัตราค่าบริการไม่รวม</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-cancel')">เงื่อนไขการคืนเงิน</button>
+            </div>
+
+            <!-- Tab 1: Conditions -->
+            <div id="tab-cond" class="tab-content active">
+                <h2>เงื่อนไขและรายละเอียดของการเดินทาง</h2>
+                <h3>เงื่อนไขการจองการชําระเงิน</h3>
+                <ul class="conditions-list">
+                    <li>1. มัดจํา 30-50% ภายหลังจากที่ทําการจอง 24 ชั่วโมง กรณีลูกค้าทําการจองน้อยกว่าวันเดินทาง 45 วัน
+                        ทางบริษัทของสงวนสิทธิ์ในการเก็บค่าทัวร์เต็มจํานวน ทันทีในวันจองนั้น</li>
+                    <li>2. ยอดที่ชําระก่อนวันเดินทาง 45 วัน (นับรวมเสาร์-อาทิตย์) หากชําระค่าทัวร์ไม่ครบ
+                        บริษัทจะยกเลิกการ เดินทางของท่าน โดยไม่คืนค่ามัดจํา</li>
+                    <li>3. หากชําระเงินทุกส่วนครบแล้ว กรุณาส่งหลักฐานการชําระให้กับทางบริษัทฯ เมื่อท่านชําระค่าทัวร์
+                        ไม่ว่าจะทั้งหมดหรือบางส่วน ถือว่าท่านได้ยอมรับเงื่อนไขของทางบริษัท</li>
+                </ul>
+                <!-- Added "See More" Logic later if really needed, but cleaner to show standard text -->
+                <p>...</p>
+            </div>
+
+            <!-- Tab 2: Included -->
+            <div id="tab-inc" class="tab-content">
+                <h2>อัตราค่าบริการรวม</h2>
+                <ul class="conditions-list">
+                    <li>โรงเเรมที่พักมาตรฐานญี่ปุ่น หรือ 3 ดาว</li>
+                    <li>อาหารเช้าทุกมื้อ</li>
+                    <li>รถนำเที่ยวพร้อมคนขับส่วนตัวตามรายการ</li>
+                    <li>ค่าน้ำมัน ค่าทางด่วน ค่าที่จอดรถ</li>
+                    <li>อาหารและที่พักคนขับ</li>
+                    <li>ออกแบบเส้นทางเที่ยวญี่ปุ่น</li>
+                    <li>ค่าประกันอุบัติเหตุการเดินทาง วงเงินท่านละ 1,000,000 บาท</li>
+                </ul>
+            </div>
+
+            <!-- Tab 3: Excluded -->
+            <div id="tab-exc" class="tab-content">
+                <h2>อัตราค่าบริการไม่รวม</h2>
+                <ul class="conditions-list">
+                    <li>ตั๋วเครื่องบินไป-กลับ</li>
+                    <li>ค่าอาหารนอกเหนือกจากรายการทัวร์ที่กำหนด</li>
+                    <li>ค่าเข้าชมสถานที่ บัตรเข้าชมต่างๆ</li>
+                    <li>ค่าใช้จ่ายที่เป็นส่วนตัวที่ไม่ระบุไว้ในรายการ</li>
+                    <li>ค่าทิปพนักงานขับรถ หัวหน้าทัวร์ ค่าจ้างมัคคุเทศก์</li>
+                </ul>
+            </div>
+
+            <!-- Tab 4: Cancellation -->
+            <div id="tab-cancel" class="tab-content">
+                <h2>เงื่อนไขการคืนเงิน</h2>
+                <div style="margin-bottom: 1rem;">
+                    <h4 style="color: #0b7a34;">แจ้งยกเลิกก่อนเดินทาง ตั้งแต่ 60 วันขึ้นไป</h4>
+                    <p>คืนค่าใช้จ่ายทั้งหมด หรือ หักค่าใช้จ่ายจริงที่เกิดขึ้นจริง</p>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <h4 style="color: #cc8904;">แจ้งยกเลิกก่อนเดินทาง 45 วัน</h4>
+                    <p>เก็บค่าบริการท่านละ 50 % ของค่าทัวร์</p>
+                </div>
+                <div>
+                    <h4 style="color: #b20000;">แจ้งยกเลิกก่อนเดินทาง 0-30 วัน</h4>
+                    <p>เก็บค่าใช้จ่ายท่านละ 100 % ของค่าทัวร์</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recommended Packages -->
+    <section id="package_banner">
+        <p class="head_sec4">ค้นพบโปรแกรมที่ดีที่สุดไปเที่ยว <span style="color: red;">ประเทศญี่ปุ่น</span></p>
+
+        <div class="con_routes">
+            {% for chinaroute in chinaroutes %}
+            <a href="{{ url_for('view_route', programcode=chinaroute.get('programcode')) }}" class="package-info">
+                {% if chinaroute.get('image_url') %}
+                <img src="{{ url_for('static', filename='upload/route/main/' + chinaroute.get('image_url')) }}"
+                    alt="Package Image">
+                {% endif %}
+                <div class="con_row1_chinaroutes">
+                    <div class="row1_chinaroutes">
+                        <div>
+                            <img class="icon_small" src="/static/img/privertour/icon/gps.svg">
+                            <p>{{ chinaroute.get('city', 'ไม่ระบุ') }}</p>
+                        </div>
+                        <div>
+                            <img class="icon_small" src="/static/img/privertour/icon/check-verified.svg">
+                            <p>{{ chinaroute.get('Category', 'ไม่ระบุ') }}</p>
+                        </div>
+                    </div>
+                    <div class="row1_chinaroutes">
+                        <div>
+                            <img class="icon_small" src="/static/img/privertour/icon/calendar-date.svg">
+                            <p>{{ chinaroute.get('duration', '-') }}</p>
+                        </div>
+                        <div>
+                            <img class="icon_small" src="/static/img/privertour/icon/tag-01.svg">
+                            <p>{{ chinaroute.get('programcode', '-') }}</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% else %}
+            <p>ยังไม่มีแพ็กเกจทัวร์</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+
+    <script>
+        // Accordion
+        function toggleDetails(headerEl) {
+            const item = headerEl.parentElement;
+            const details = headerEl.nextElementSibling;
+            const icon = headerEl.querySelector('.toggle-icon');
+            const isActive = headerEl.classList.contains('active');
+
+            // Close all
+            document.querySelectorAll('.program-header').forEach(h => {
+                h.classList.remove('active');
+                h.nextElementSibling.classList.remove('show');
+                h.querySelector('.toggle-icon').textContent = '+';
+            });
+
+            if (!isActive) {
+                headerEl.classList.add('active');
+                details.classList.add('show');
+                icon.textContent = '-';
+            }
+        }
+
+        // Tabs
+        function openTab(evt, tabName) {
+            // Hide all
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            // Show current
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

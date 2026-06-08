@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/view_chinaroute.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA CHINA TRAVEL</title>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+    <section id="banner">
+        <div class="banner-background">
+            <img src="/static/img/homenewver/bg_viewjoin.jpg" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>โปรแกรมเที่ยวญี่ปุ่น</h1>
+            <p>จัดโปรแกรมทัวร์อย่างอิสระ ทุกสไตล์การเที่ยว ครบจบในทริปเดียว</p>
+        </div>
+    </section>
+    <section id="section1">
+        <div class="con_link">
+            <p><a class="text_con_link" href="{{ url_for('home') }}">หน้าแรก</a> /
+                <a class="text_con_link" href="{{ url_for('jointours') }}">แพ็กเกจทัวร์ประเทศญี่ปุ่น</a> /
+                {{ jointours.city or 'ไม่ระบุ' }} /
+                <span style="color:#b2000070;">{{ jointours.code }}</span>
+            </p>
+        </div>
+        <div class="route-details">
+            <div class="col1_all">
+                <div class="image-and-info">
+                    <div class="img_main">
+                        <img src="{{ url_for('static', filename='upload/joinpackage/main/' + jointours.image_url) }}"
+                            alt="โปรแกรมญี่ปุ่น" class="main-image">
+                    </div>
+                    <div class="highlights">
+                        <h4>ไฮไลท์ทัวร์ <span class="highlight-span">Highlight</span></h4>
+                        <div class="highlight-content">
+                            {% set highlights = [
+                            ('เที่ยว', jointours.highlight_travel),
+                            ('ช้อป', jointours.highlight_shop),
+                            ('กิน', jointours.highlight_eat),
+                            ('พัก', jointours.highlight_rest)
+                            ] %}
+                            {% for title, content in highlights %}
+                            <p>
+                                <img src="/static/img/privertour/icon/check-square-broken.svg"
+                                    alt="check-square-broken">
+                                <strong>{{ title }}: </strong> {{ content | safe }}
+                            </p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col2_all">
+                <div class="info-box">
+                    <h3>รายละเอียดโปรแกรม</h3>
+                    <div class="row_contant">
+                        <div class="row_1">
+                            <p><img class="icon_small" src="/static/img/privertour/icon/gps.svg" alt="gps">{{
+                                jointours.city }}</p>
+                            <p><img class="icon_small" src="/static/img/privertour/icon/Icon.png" alt="Icon">{{
+                                jointours.code }}</p>
+                        </div>
+                        <div class="row_1">
+                            <p><img class="icon_small" src="/static/img/privertour/icon/calendar-date.svg" alt="date">{{
+                                jointours.duration }}
+                            </p>
+                            <p>
+                                <img class="icon_small" src="/static/img/privertour/icon/tag-01.svg" alt="tag">
+                                <img src="/static/img/airline/{{ jointours.airline }}.png" alt="{{ jointours.airline }}"
+                                    style="height: 50px; width: 50px; vertical-align: middle;">
+                            </p>
+
+                        </div>
+                    </div>
+                    <a href="{{ jointours.download_link }}" class="btn-download" target="_blank">เอกสารโปรแกรมทัวร์</a>
+
+                    <div class="contact-box">
+                        <h4>ติดต่อฝ่ายขาย</h4>
+                        <div class="contact_line_face"><a href="https://lin.ee/zNMjfCh" target="_blank"><img
+                                    src="/static/img/icon/line.svg" alt="line"></a>
+                            <a href="https://www.facebook.com/siamsantatravels" target="_blank"><img
+                                    src="/static/img/privertour/icon/messenger_3536483 1.svg" alt=""></a>
+                        </div>
+                    </div>
+                    <div class="contact-number">
+                        <div class="contact-number_1">
+                            <p>สำนักงานใหญ่ : 02-077-5067</p>
+                            <p>ฝ่ายขาย : 090-2422-9899,061-549-2241</p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="sec2" class="desktop-view">
+            <div class="container_sec2">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="th1">เดินทาง</th>
+                            <th>ผู้ใหญ่</th>
+                            <th class="th3">จองทัวร์</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in range(1, 6) %}
+                        {% set traveldate = jointours['traveldate_' ~ i] %}
+                        {% set priceperson = jointours['priceperson_' ~ i] %}
+                        {% set discountprice = jointours['discountprice_' ~ i] %}
+                        {% if traveldate %}
+                        <tr class="tr1">
+                            <td class="td1">{{ traveldate }}</td>
+                            <td class="td2">
+                                <span>฿</span>
+                                {% if discountprice and discountprice != '' %}
+                                <span style="text-decoration: line-through; color: gray;">{{ priceperson }}</span>
+                                <span style="color: red; font-weight: bold; margin-left: 5px;">{{ discountprice
+                                    }}</span>
+                                {% else %}
+                                {{ priceperson }}
+                                {% endif %}
+                            </td>
+                            <td class="td3">
+                                <a class="button_line"
+                                    href="https://line.me/R/ti/p/@768rpdfl?oat_content=url&ts=04021656" target="_blank">
+                                    จองทัวร์
+                                </a>
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="sec2_mobile" class="mobile-view">
+            <div class="accordion-container">
+                {% for i in range(1, 6) %}
+                {% set traveldate = jointours['traveldate_' ~ i] %}
+                {% set priceperson = jointours['priceperson_' ~ i] %}
+                {% set discountprice = jointours['discountprice_' ~ i] %}
+                {% if traveldate %}
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('show')">
+                        เดินทาง | {{ traveldate }}
+                    </div>
+                    <div class="accordion-body {% if i == 1 %}show{% endif %}">
+                        <div class="con_accordion_body">
+                            ราคาผู้ใหญ่ |
+                            <span class="price">
+                                {% if discountprice and discountprice != '' %}
+                                <del>{{ priceperson }}</del>
+                                <strong style="color: red;">{{ discountprice }}</strong>
+                                {% else %}
+                                {{ priceperson }}
+                                {% endif %}
+                            </span> |
+                            <a class="button_line" href="https://page.line.me/531seryk?oat_content=url&openQrModal=true"
+                                target="_blank">
+                                จองทัวร์
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="sec2_1" class="desktop-view">
+            <div class="container_sec3">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="th1">วันที่</th>
+                            <th>ชื่อโปรแกรม</th>
+                            <th>มื้อเช้า</th>
+                            <th>มื้อกลางวัน</th>
+                            <th>มื้อดึก</th>
+                            <th class="th3">ที่พัก</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in range(1, 11) %}
+                        {% set mealdate = jointours.get('mealdate_' ~ i, '') %}
+                        {% set mealstour = jointours.get('mealstour_' ~ i, '') %}
+                        {% set mealsbreakfast = jointours.get('mealsbreakfast_' ~ i, '') %}
+                        {% set mealslunch = jointours.get('mealslunch_' ~ i, '') %}
+                        {% set mealsdinner = jointours.get('mealsdinner_' ~ i, '') %}
+                        {% set mealsaddress = jointours.get('mealsaddress_' ~ i, '') %}
+
+                        {% if mealdate or mealstour or mealsbreakfast or meallunch or mealdinner or mealsaddress %}
+                        <tr>
+                            <td class="td1_sec3">{{ mealdate }}</td>
+                            <td class="td2_sec3">{{ mealstour | safe }}</td>
+                            <td class="td3_sec3">{{ mealsbreakfast }}</td>
+                            <td class="td4_sec3">{{ mealslunch }}</td>
+                            <td class="td5_sec3">{{ mealsdinner }}</td>
+                            <td class="td6_sec3">{{ mealsaddress }}</td>
+                        </tr>
+                        {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="sec2_1_mobile" class="mobile-view">
+            <div class="accordion-container">
+                {% for i in range(1, 11) %}
+                {% set mealdate = jointours.get('mealdate_' ~ i, '') %}
+                {% set mealstour = jointours.get('mealstour_' ~ i, '') %}
+                {% set mealsbreakfast = jointours.get('mealsbreakfast_' ~ i, '') %}
+                {% set mealslunch = jointours.get('mealslunch_' ~ i, '') %}
+                {% set mealsdinner = jointours.get('mealsdinner_' ~ i, '') %}
+                {% set mealsaddress = jointours.get('mealsaddress_' ~ i, '') %}
+
+                {% if mealdate or mealstour or mealsbreakfast or mealslunch or mealsdinner or mealsaddress %}
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('show')">
+                        วันที่: {{ mealdate }}
+                    </div>
+                    <div class="accordion-body {% if i == 1 %}show{% endif %}">
+                        <div class="con_accordion_body_2_1">
+                            <table class="meals-table">
+                                <thead>
+                                    <tr>
+                                        <th>ชื่อโปรแกรม</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{ mealstour | safe }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table class="meals-table">
+                                <thead>
+                                    <tr>
+                                        <th>มื้อเช้า</th>
+                                        <th>มื้อกลางวัน</th>
+                                        <th>มื้อดึก</th>
+                                        <th>ที่พัก</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{ mealsbreakfast }}</td>
+                                        <td>{{ mealslunch }}</td>
+                                        <td>{{ mealsdinner }}</td>
+                                        <td>{{ mealsaddress }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+        <div class="itinerary">
+            <h4>รายละเอียดโปรแกรม <span class="highlight-span">Itinerary</span></h4>
+            <div class="accordion-container">
+                {% for i in range(1, 11) %}
+                {% set header = jointours['headerdetailed_' ~ i] %}
+                {% set detail = jointours['detailedinfo_' ~ i] %}
+                {% if header or detail %}
+                <div class="program-item">
+                    <div class="program-header {% if loop.first %}active{% endif %}" onclick="toggleDetails(this)">
+                        <div class="header-content">
+                            <h2 class="head_toggle">{{ header | safe }}</h2>
+                            <span class="toggle-icon">{% if loop.first %}-{% else %}+{% endif %}</span>
+                        </div>
+                    </div>
+                    <div class="program-details {% if loop.first %}show{% endif %}">
+                        <div class="detailedinfo">
+                            <p>{{ detail | safe }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <section id="package_card_grid">
+        <p class="head_sec4">ค้นพบโปรแกรมที่ดีที่สุดไปเที่ยว <span style="color: red;">ประเทศญี่ปุ่น</span></p>
+
+        <div class="card-grid">
+            {% for jointour in jointour %}
+            <div class="package-info">
+                <img src="{{ url_for('static', filename='upload/joinpackage/main/' + jointour.image_url) }}"
+                    alt="package image">
+                <div class="con_row1_chinaroutes_1">
+                    <p class="name"><strong>{{ jointour.name }}</strong></p>
+                    <div class="con_row2_chinaroutes">
+                        <div class="row1_chinaroutes_1">
+                            <div>
+                                <img src="/static/img/privertour/icon/gps.svg">
+                                <p>{{ jointour.city }}</p>
+                            </div>
+                            <div>
+                                <img src="/static/img/privertour/icon/check-verified.svg">
+                                <p>
+                                    <!-- โลโก้สายการบิน -->
+                                    <img src="/static/img/airline/{{ jointours.airline }}.png"
+                                        alt="{{ jointours.airline }}"
+                                        style="height: 60px; width: 60px; vertical-align: middle; margin-right: 5px; object-fit: contain;"
+                                        onerror="this.onerror=null; this.src='/static/img/privertour/icon/check-verified.svg';">
+                                </p>
+
+
+                            </div>
+                        </div>
+                        <div class="row1_chinaroutes_1">
+                            <div>
+                                <img src="/static/img/privertour/icon/calendar-date.svg">
+                                <p>{{ jointour.duration }}</p>
+                            </div>
+                            <div>
+                                <img src="/static/img/privertour/icon/tag-01.svg">
+                                <p>{{ jointour.code }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="con_price">
+                        <p class="price"><strong>฿ {{ "{:,.0f}".format(jointour.price | float) }} .-</strong>
+                        </p>
+                        <a href="{{ url_for('view_jointours', code=jointour.code) }}"
+                            class="btn-download">รายละเอียดโปรแกรม</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p>ยังไม่มีแพ็กเกจทัวร์</p>
+            {% endfor %}
+        </div>
+    </section>
+    {% include 'partials/footer.html' %}
+</body>
+<script>
+    function toggleDetails(headerEl) {
+        const currentDetails = headerEl.nextElementSibling;
+        const isActive = headerEl.classList.contains('active');
+
+        // ปิดทั้งหมดก่อน
+        document.querySelectorAll('.program-item').forEach(item => {
+            item.querySelector('.program-details').classList.remove('show');
+            item.querySelector('.program-header').classList.remove('active');
+            item.querySelector('.toggle-icon').textContent = '+';
+        });
+
+        // ถ้าอันนี้ยังไม่ active → ให้เปิด
+        if (!isActive) {
+            headerEl.classList.add('active');
+            currentDetails.classList.add('show');
+            headerEl.querySelector('.toggle-icon').textContent = '-';
+        }
+    }
+
+
+    function updateAirlineImage() {
+        const select = document.getElementById("airlineSelect");
+        const logo = document.getElementById("airlineLogo");
+        const selectedValue = select.value;
+
+        if (selectedValue) {
+            logo.src = "/static/img/airline/" + selectedValue + ".png";
+            logo.alt = selectedValue;
+        } else {
+            logo.src = "/static/img/privertour/icon/check-verified.svg";
+            logo.alt = "No Airline Selected";
+        }
+    }
+
+</script>
+
+</html>

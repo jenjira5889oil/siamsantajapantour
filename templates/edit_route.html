@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>✏️ แก้ไขโปรแกรมทัวร์ - SIAMSANTA CHINA TRAVEL</title>
+    <link rel="stylesheet" href="/static/css/form_chinaroute.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/36.0.1/classic/ckeditor.js"></script>
+    <link rel="icon" href="/static/img/icon/logo.svg" type="image/svg+xml" />
+</head>
+
+<body>
+    <div class="form-container">
+        <form method="POST" action="{{ url_for('update_chinaroute', id=chinaroute.id) }}" enctype="multipart/form-data">
+            <h2 class="form-title">📌 แก้ไข โปรแกรมทัวร์แนะนำ</h2>
+
+            <div class="form-section">
+                <h3>1. ข้อมูล</h3>
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label>📷 รูปภาพปก:</label>
+                        <input type="file" id="image" name="image_url" accept="image/*">
+                        <img id="preview" src="#" alt="พรีวิวรูปใหม่"
+                            style="display:none; max-width: 300px; margin-top: 10px;">
+                        {% if chinaroute.image_url %}
+                        <br>
+                        <img id="existing_image"
+                            src="{{ url_for('static', filename='upload/route/main/' + chinaroute.image_url) }}"
+                            alt="ภาพปกเดิม" style="max-width: 300px; margin-top: 10px;">
+                        <input type="hidden" name="existing_image_url" value="{{ chinaroute.image_url }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label>ชื่อโปรแกรม:</label>
+                        <input type="text" name="name" value="{{ chinaroute.name }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>รหัสโปรแกรม:</label>
+                        <input type="text" name="programcode" value="{{ chinaroute.programcode }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ลิงก์ดาวน์โหลด:</label>
+                        <input type="text" name="download_link" value="{{ chinaroute.download_link }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>📚 จำนวนวัน:</label>
+                        <select name="duration" required>
+                            <option value="{{ chinaroute.duration }}">{{ chinaroute.duration }}</option>
+                            {% for d in [
+                            "5 วัน 3 คืน", "5 วัน 4 คืน", "6 วัน 4 คืน", "6 วัน 5 คืน", "7 วัน 5 คืน", "7 วัน 6 คืน",
+                            "8 วัน 6 คืน", "8 วัน 7 คืน", "9 วัน 7 คืน", "9 วัน 8 คืน", "10 วัน 8 คืน", "10 วัน 9 คืน",
+                            "11 วัน 9 คืน", "11 วัน 10 คืน", "12 วัน 10 คืน", "12 วัน 11 คืน", "13 วัน 11 คืน",
+                            "13 วัน 12 คืน", "14 วัน 12 คืน", "14 วัน 13 คืน", "15 วัน 13 คืน", "15 วัน 14 คืน"
+                            ] %}
+                            {% if d != chinaroute.duration %}
+                            <option value="{{ d }}">{{ d }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>เมือง:</label>
+                        <select name="city" required>
+                            <option value="{{ chinaroute.city }}">{{ chinaroute.city }}</option>
+                            {% for city in [
+                            "โตเกียว", "โอซาก้า", "ฮอกไกโด", "นาโกย่า", "ฟุกุโอกะ", "เซนได", "นิกโก้", "ฮิโรชิมะ",
+                            "โอกินาวา", "นารา", "โกเบ", "คาบุจิโจ", "ฮาคุบะ", "ชิราคาวาโกะ", "ยูนิเวอร์แซล",
+                            "ดิสนีย์แลนด์", "เลโก้แลนด์", "สกีรีสอร์ท"
+                            ] %}
+                            {% if city != chinaroute.city %}
+                            <option value="{{ city }}">{{ city }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>📚 ประเภททริป:</label>
+                        <select name="Category" required>
+                            <option value="{{ chinaroute.Category }}">{{ chinaroute.Category }}</option>
+                            {% for cat in ["พักผ่อน", "ผจญภัย", "ประวัติศาสตร์", "ชิมอาหาร", "ระดับหรู", "ธรรมชาติ",
+                            "ครอบครัว", "ศึกษาดูงาน"] %}
+                            {% if cat != chinaroute.Category %}
+                            <option value="{{ cat }}">{{ cat }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- หมวด 2: ไฮไลท์ -->
+            <div class="form-section">
+                <h3>2. ไฮไลท์ทัวร์</h3>
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label>เที่ยว:</label>
+                        <textarea id="highlight_travel"
+                            name="highlight_travel">{{ chinaroute.highlight_travel }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>ช้อป:</label>
+                        <textarea id="highlight_shop" name="highlight_shop">{{ chinaroute.highlight_shop }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>กิน:</label>
+                        <textarea id="highlight_eat" name="highlight_eat">{{ chinaroute.highlight_eat }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>📚 พัก:</label>
+                        <select name="highlight_rest" required>
+                            <option value="{{ chinaroute.highlight_rest }}">{{ chinaroute.highlight_rest }}</option>
+                            {% if chinaroute.highlight_rest != "ที่พัก มาตราฐาน 3 ดาว" %}
+                            <option value="ที่พัก มาตราฐาน 3 ดาว">ที่พัก มาตราฐาน 3 ดาว</option>
+                            {% endif %}
+                            {% if chinaroute.highlight_rest != "ที่พัก ระดับ 4 - 5 ดาว" %}
+                            <option value="ที่พัก ระดับ 4 - 5 ดาว">ที่พัก ระดับ 4 - 5 ดาว</option>
+                            {% endif %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- หมวด 3: รายละเอียดโปรแกรม -->
+            <div class="form-section">
+                <h3>3. รายละเอียดโปรแกรม</h3>
+                <div class="grid-2col">
+                    {% for i in range(1, 16) %}
+                    <div class="form-group">
+                        <label>{{ i }} หัวข้อโปรแกรม:</label>
+                        <textarea name="headerdetailed_{{ i }}" id="headerdetailed_{{ i }}">
+                            {{ chinaroute['headerdetailed_' ~ i] or '' }}</textarea>
+                        <label>{{ i }} รายละเอียดโปรแกรม:</label>
+                        <textarea name="detailedinfo_{{ i }}" id="detailedinfo_{{ i }}"
+                            rows="4">{{ chinaroute['detailedinfo_' ~ i] or '' }}</textarea>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- หมวด 4: รูปภาพประกอบ -->
+            {% for i in range(1, 16) %}
+            <div class="form-section image-section">
+                <h3>📸 รูปภาพประกอบที่ {{ i }}</h3>
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label>เลือกรูปภาพประกอบ {{ i }}:</label>
+                        <input type="file" id="picturename_{{ i }}" name="picturename_{{ i }}" accept="image/*"
+                            onchange="previewSelectedImage(this, 'preview_{{ i }}', 'existing_img_{{ i }}')">
+
+                        <img id="preview_{{ i }}" src="#" alt="พรีวิวรูปใหม่ {{ i }}"
+                            style="display:none; max-height: 150px; margin-top: 10px;">
+
+                        {% if chinaroute['picturename_' ~ i] %}
+                        <img id="existing_img_{{ i }}"
+                            src="{{ url_for('static', filename='upload/route/indetail/' + chinaroute['picturename_' ~ i]) }}"
+                            alt="รูปเดิม {{ i }}" style="max-height: 150px; margin-top: 10px;">
+                        <input type="hidden" name="existing_picturename_{{ i }}"
+                            value="{{ chinaroute['picturename_' ~ i] }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label>ชื่อภาพ:</label>
+                        <input type="text" name="headerpicture_{{ i }}"
+                            value="{{ chinaroute['headerpicture_' ~ i] or '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label>เครดิตภาพ:</label>
+                        <input type="text" name="photocredit_{{ i }}"
+                            value="{{ chinaroute['photocredit_' ~ i] or '' }}">
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="form-submit">
+                <button type="submit">💾 บันทึกการแก้ไข</button>
+            </div>
+        </form>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // preview รูปภาพปก
+        const imageInput = document.getElementById('image');
+        const previewImg = document.getElementById('preview');
+        const existingImg = document.getElementById('existing_image');
+
+        imageInput.addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    previewImg.src = e.target.result;
+                    previewImg.style.display = 'block';
+                    if (existingImg) {
+                        existingImg.style.display = 'none';  // ซ่อนรูปเก่าเมื่อมีรูปใหม่
+                    }
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewImg.src = '#';
+                previewImg.style.display = 'none';
+                if (existingImg) {
+                    existingImg.style.display = 'block'; // แสดงรูปเก่าถ้าไม่เลือกไฟล์ใหม่
+                }
+            }
+        });
+
+        // preview รูปภาพประกอบ (รับ id รูปพรีวิว และ id รูปเก่า)
+        function previewSelectedImage(input, previewId, existingId) {
+            const preview = document.getElementById(previewId);
+            const existingImg = existingId ? document.getElementById(existingId) : null;
+
+            if (!preview) return;
+
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    if (existingImg) {
+                        existingImg.style.display = 'none'; // ซ่อนรูปเก่าเมื่อมีรูปใหม่
+                    }
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = '#';
+                preview.style.display = 'none';
+                if (existingImg) {
+                    existingImg.style.display = 'block'; // แสดงรูปเก่าถ้าไม่มีไฟล์ใหม่
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

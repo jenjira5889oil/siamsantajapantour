@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/static/css/form_chinaroute.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/36.0.1/classic/ckeditor.js"></script>
+</head>
+
+<body>
+    <div class="form-container">
+        <form method="POST" action="{{ url_for('submit_chinaroute') }}" enctype="multipart/form-data">
+            <h2 class="form-title">📌 เพิ่ม โปรแกรมทัวร์แนะนำ</h2>
+            <!-- หมวด 1 -->
+            <div class="form-section">
+                <h3>1. ข้อมูล</h3>
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label for="image_url">📷 รูปภาพปก:</label>
+                        <input type="file" id="image" name="image_url" accept="image/*">
+                        <br>
+                        <img id="preview" src="#" alt="ภาพพรีวิว"
+                            style="display:none; max-width: 300px; margin-top: 10px;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">ชื่อโปรแกรม:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="programcode">รหัสโปรแกรม:</label>
+                        <input type="text" id="programcode" name="programcode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="download_link">ลิ้งURLโปรแกรม:</label>
+                        <input type="text" id="download_link" name="download_link" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">📚 ป้อนจำนวนวัน:</label>
+                        <select id="duration" name="duration" required>
+                            <option value="" disabled selected>เลือกระยะเวลา</option>
+                            <option value="5 วัน 3 คืน">5 วัน 3 คืน</option>
+                            <option value="5 วัน 4 คืน">5 วัน 4 คืน</option>
+                            <option value="6 วัน 4 คืน">6 วัน 4 คืน</option>
+                            <option value="6 วัน 5 คืน">6 วัน 5 คืน</option>
+                            <option value="7 วัน 5 คืน">7 วัน 5 คืน</option>
+                            <option value="7 วัน 6 คืน">7 วัน 6 คืน</option>
+                            <option value="8 วัน 6 คืน">8 วัน 6 คืน</option>
+                            <option value="8 วัน 7 คืน">8 วัน 7 คืน</option>
+                            <option value="9 วัน 7 คืน">9 วัน 7 คืน</option>
+                            <option value="9 วัน 8 คืน">9 วัน 8 คืน</option>
+                            <option value="10 วัน 8 คืน">10 วัน 8 คืน</option>
+                            <option value="10 วัน 9 คืน">10 วัน 9 คืน</option>
+                            <option value="11 วัน 9 คืน">11 วัน 9 คืน</option>
+                            <option value="11 วัน 10 คืน">11 วัน 10 คืน</option>
+                            <option value="12 วัน 10 คืน">12 วัน 10 คืน</option>
+                            <option value="12 วัน 11 คืน">12 วัน 11 คืน</option>
+                            <option value="13 วัน 11 คืน">13 วัน 11 คืน</option>
+                            <option value="13 วัน 12 คืน">13 วัน 12 คืน</option>
+                            <option value="14 วัน 12 คืน">14 วัน 12 คืน</option>
+                            <option value="14 วัน 13 คืน">14 วัน 13 คืน</option>
+                            <option value="15 วัน 13 คืน">15 วัน 13 คืน</option>
+                            <option value="15 วัน 14 คืน">15 วัน 14 คืน</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="city">เมือง:</label>
+                        <select name="city" required>
+                            <option value="โตเกียว">โตเกียว</option>
+                            <option value="โอซาก้า">โอซาก้า</option>
+                            <option value="ฮอกไกโด">ฮอกไกโด</option>
+                            <option value="นาโกย่า">นาโกย่า</option>
+                            <option value="ฟุกุโอกะ">ฟุกุโอกะ</option>
+                            <option value="เซนได">เซนได</option>
+                            <option value="นิกโก้">นิกโก้</option>
+                            <option value="ฮิโรชิมะ">ฮิโรชิมะ</option>
+                            <option value="โอกินาวา">โอกินาวา</option>
+                            <option value="นารา">นารา</option>
+                            <option value="โกเบ">โกเบ</option>
+                            <option value="คามิโกจิ">คามิโกจิ</option>
+                            <option value="ฮาคุบะ">ฮาคุบะ</option>
+                            <option value="ชิราคาวาโกะ">ชิราคาวาโกะ</option>
+                            <option value="ยูนิเวอร์แซล">ยูนิเวอร์แซล</option>
+                            <option value="ดิสนีย์แลนด์">ดิสนีย์แลนด์</option>
+                            <option value="เลโก้แลนด์">เลโก้แลนด์</option>
+                            <option value="สกีรีสอร์ท">สกีรีสอร์ท</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label>📚 ป้อนประเภททริป:</label>
+                        <select name="Category" required>
+                            <option value="พักผ่อน">พักผ่อน</option>
+                            <option value="ผจญภัย">ผจญภัย</option>
+                            <option value="ประวัติศาสตร์">ประวัติศาสตร์</option>
+                            <option value="ชิมอาหาร">ชิมอาหาร</option>
+                            <option value="ระดับหรู">ระดับหรู</option>
+                            <option value="ธรรมชาติ">ธรรมชาติ</option>
+                            <option value="ครอบครัว">ครอบครัว</option>
+                            <option value="ศึกษาดูงาน">ศึกษาดูงาน</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- หมวด 2 -->
+            <div class="form-section">
+                <h3>2. ไฮไลท์ทัวร์</h3>
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label for="highlight_travel">เที่ยว:</label>
+                        <textarea id="highlight_travel"
+                            name="highlight_travel">{{ route.highlight_travel if route else '' }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="highlight_shop">ช้อป:</label>
+                        <textarea id="highlight_shop"
+                            name="highlight_shop">{{ route.highlight_shop if route else '' }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="highlight_eat">กิน:</label>
+                        <textarea id="highlight_eat"
+                            name="highlight_eat">{{ route.highlight_eat if route else '' }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="highlight_rest">📚 พัก:</label>
+                        <select id="highlight_rest" name="highlight_rest" required>
+                            <option value="ที่พัก มาตราฐาน 3 ดาว">ที่พัก มาตราฐาน 3 ดาว</option>
+                            <option value="ที่พัก ระดับ 4 - 5 ดาว">ที่พัก ระดับ 4 - 5 ดาว</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-section">
+                <h3>3. รายละเอียดโปรแกรม</h3>
+                <div class="grid-2col">
+                    {% for i in range(1, 16) %}
+                    <div class="form-group">
+                        <label>{{ i }} หัวข้อ โปรแกรม:</label>
+                        <textarea name="headerdetailed_{{ i }}" id="headerdetailed_{{ i }}" ></textarea>
+
+                        <label>{{ i }} รายละเอียด โปรแกรม:</label>
+                        <textarea name="detailedinfo_{{ i }}" id="detailedinfo_{{ i }}" rows="4"></textarea>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% for i in range(1, 16) %}
+            <div class="form-section image-section">
+                <h3>📸 รูปภาพประกอบที่ {{ i }}</h3>
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label for="picturename_{{ i }}">📷 เลือกรูปภาพย่อย {{ i }}:</label>
+                        <input type="file" name="picturename_{{ i }}" id="picturename_{{ i }}" accept="image/*"
+                            onchange="previewSelectedImage(this, 'preview_{{ i }}')">
+                        <br>
+                        <img id="preview_{{ i }}" src="#" alt="พรีวิวรูป {{ i }}"
+                            style="display:none; max-height: 200px; margin-top: 10px;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="headerpicture_{{ i }}">ชื่อรูปภาพ/ชื่อสถานที่ของรูป:</label>
+                        <input type="text" name="headerpicture_{{ i }}" id="headerpicture_{{ i }}"
+                            placeholder="เช่น วิวภูเขาสวยๆ...">
+                    </div>
+                    <div class="form-group">
+                        <label for="photocredit_{{ i }}">เครดิตภาพ (ถ้ามี):</label>
+                        <input type="text" name="photocredit_{{ i }}" id="photocredit_{{ i }}"
+                            placeholder="เช่น ภาพโดยคุณสมชาย">
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            <div class="form-submit">
+                <button type="submit">💾 บันทึก</button>
+            </div>
+        </form>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function previewSelectedImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+            const file = input.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = '#';
+                preview.style.display = 'none';
+            }
+        }
+
+        // สำหรับรูปภาพปก
+        document.getElementById('image').addEventListener('change', function () {
+            previewSelectedImage(this, 'preview');
+        });
+        document.getElementById('zone_id').addEventListener('change', function () {
+            const zoneId = this.value;
+            const countrySection = document.getElementById('country-section');
+            const container = document.getElementById('countries-checkboxes');
+
+            if (!zoneId) {
+                countrySection.style.display = 'none';
+                container.innerHTML = '';
+                return;
+            }
+
+            countrySection.style.display = 'block';
+            container.innerHTML = 'กำลังโหลด...';
+
+            fetch('/get_countries_by_zone/' + zoneId) // ✅ เปลี่ยน URL ให้ตรงกับ Flask
+                .then(res => res.json())
+                .then(data => {
+                    const countries = data.countries || [];
+
+                    if (countries.length === 0) {
+                        container.innerHTML = 'ไม่มีประเทศในโซนนี้';
+                        return;
+                    }
+
+                    let checkboxesHtml = '';
+                    countries.forEach(country => {
+                        checkboxesHtml += `
+                    <input type="checkbox" id="country_${country.id}" name="country_id" value="${country.id}">
+                    <label for="country_${country.id}">${country.name}</label><br>
+                `;
+                    });
+                    container.innerHTML = checkboxesHtml;
+                })
+                .catch(error => {
+                    console.error('เกิดข้อผิดพลาดในการโหลดประเทศ:', error);
+                    container.innerHTML = 'ไม่สามารถโหลดประเทศได้';
+                });
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>

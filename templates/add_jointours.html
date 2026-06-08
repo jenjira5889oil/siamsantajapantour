@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/static/css/form_chinaroute.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/36.0.1/classic/ckeditor.js"></script>
+    <link rel="icon" href="/static/img/icon/logo.svg" type="image/svg+xml" />
+</head>
+
+<body>
+    <div class="form-container">
+        <h3>📌 เพิ่ม โปรแกรมทัวร์จอย</h3>
+        <form action="{{ url_for('submit_jointours') }}" method="POST" enctype="multipart/form-data">
+            <h1>1. ข้อมูล</h1>
+            <div class="row_sec1">
+                <div class="col_sec1">
+                    <div class="form-group">
+                        <label for="image_url">📷 รูปภาพปก:</label>
+                        <input type="file" id="image_url" name="image_url" accept="image/*" required>
+                        <img id="preview" src="#" alt="ภาพพรีวิว"
+                            style="display:none; max-width: 100%; margin-top: 10px;">
+                    </div>
+                </div>
+                <div class="col_sec1">
+                    <div class="form-group">
+                        <label>📝 ป้อนชื่อโปรแกรม:</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>📝 ป้อนรหัสโปรแกรม:</label>
+                        <input type="text" name="code" required>
+                    </div>
+                    <div class="form-group">
+                        <label>📎 ลิงก์เอกสารโปรแกรม:</label>
+                        <input type="text" name="download_link" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row_sec1">
+                <div class="col_sec1">
+                    <div class="form-group">
+                        <label>🕐 ระยะเวลา:</label>
+                        <select name="duration" required>
+                            <option value="" disabled selected>-- เลือกระยะเวลา --</option>
+                            <option value="5 วัน 3 คืน">5 วัน 3 คืน</option>
+                            <option value="5 วัน 4 คืน">5 วัน 4 คืน</option>
+                            <option value="6 วัน 4 คืน">6 วัน 4 คืน</option>
+                            <option value="6 วัน 5 คืน">6 วัน 5 คืน</option>
+                            <option value="7 วัน 5 คืน">7 วัน 5 คืน</option>
+                            <option value="7 วัน 6 คืน">7 วัน 6 คืน</option>
+                            <option value="8 วัน 6 คืน">8 วัน 6 คืน</option>
+                            <option value="8 วัน 7 คืน">8 วัน 7 คืน</option>
+                            <option value="9 วัน 7 คืน">9 วัน 7 คืน</option>
+                            <option value="9 วัน 8 คืน">9 วัน 8 คืน</option>
+                            <option value="10 วัน 8 คืน">10 วัน 8 คืน</option>
+                            <option value="10 วัน 9 คืน">10 วัน 9 คืน</option>
+                            <option value="11 วัน 9 คืน">11 วัน 9 คืน</option>
+                            <option value="11 วัน 10 คืน">11 วัน 10 คืน</option>
+                            <option value="12 วัน 10 คืน">12 วัน 10 คืน</option>
+                            <option value="12 วัน 11 คืน">12 วัน 11 คืน</option>
+                            <option value="13 วัน 11 คืน">13 วัน 11 คืน</option>
+                            <option value="13 วัน 12 คืน">13 วัน 12 คืน</option>
+                            <option value="14 วัน 12 คืน">14 วัน 12 คืน</option>
+                            <option value="14 วัน 13 คืน">14 วัน 13 คืน</option>
+                            <option value="15 วัน 13 คืน">15 วัน 13 คืน</option>
+                            <option value="15 วัน 14 คืน">15 วัน 14 คืน</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">เมือง:</label>
+                        <select name="city" required>
+                            <option value="" disabled selected>-- เลือกเมือง --</option>
+                            <option value="โตเกียว">โตเกียว</option>
+                            <option value="โอซาก้า">โอซาก้า</option>
+                            <option value="ฮอกไกโด">ฮอกไกโด</option>
+                            <option value="นาโกย่า">นาโกย่า</option>
+                            <option value="ฟุกุโอกะ">ฟุกุโอกะ</option>
+                            <option value="เซนได">เซนได</option>
+                            <option value="นิกโก้">นิกโก้</option>
+                            <option value="ฮิโรชิมะ">ฮิโรชิมะ</option>
+                            <option value="โอกินาวา">โอกินาวา</option>
+                            <option value="นารา">นารา</option>
+                            <option value="โกเบ">โกเบ</option>
+                            <option value="คาบุจิโจ">คาบุจิโจ</option>
+                            <option value="ฮาคุบะ">ฮาคุบะ</option>
+                            <option value="ชิราคาวาโกะ">ชิราคาวาโกะ</option>
+                            <option value="ยูนิเวอร์แซล">ยูนิเวอร์แซล</option>
+                            <option value="ดิสนีย์แลนด์">ดิสนีย์แลนด์</option>
+                            <option value="เลโก้แลนด์">เลโก้แลนด์</option>
+                            <option value="สกีรีสอร์ท">สกีรีสอร์ท</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col_sec1">
+                    <div class="form-group">
+                        <label>✈️ สายการบิน:</label>
+                        <select name="airline" id="airlineSelect" required>
+                            <option value="">-- กรุณาเลือกสายการบิน --</option>
+                            <option value="Air France (AF)">Air France (AF)</option>
+                            <option value="Air New Zealand (NZ)">Air New Zealand (NZ)</option>
+                            <option value="AirAsia X (XJ)">AirAsia X (XJ)</option>
+                            <option value="Alaska Airlines (AS)">Alaska Airlines (AS)</option>
+                            <option value="American Airlines (AA)">American Airlines (AA)</option>
+                            <option value="ANA - All Nippon Airways (NH)">ANA - All Nippon Airways (NH)</option>
+                            <option value="Asiana Airlines (OZ)">Asiana Airlines (OZ)</option>
+                            <option value="British Airways (BA)">British Airways (BA)</option>
+                            <option value="Cathay Pacific (CX)">Cathay Pacific (CX)</option>
+                            <option value="Cebu Pacific (5J)">Cebu Pacific (5J)</option>
+                            <option value="China Airlines (CI)">China Airlines (CI)</option>
+                            <option value="china eastern airlines (MU)">china eastern airlines (MU)</option>
+                            <option value="Delta Air Lines (DL)">Delta Air Lines (DL)</option>
+                            <option value="Emirates (EK)">Emirates (EK)</option>
+                            <option value="Etihad Airways (EY)">Etihad Airways (EY)</option>
+                            <option value="EVA Air (BR)">EVA Air (BR)</option>
+                            <option value="HK Express (UO)">HK Express (UO)</option>
+                            <option value="Hawaiian Airlines (HA)">Hawaiian Airlines (HA)</option>
+                            <option value="Japan Airlines (JL)">Japan Airlines (JL)</option>
+                            <option value="Jetstar Japan (GK)">Jetstar Japan (GK)</option>
+                            <option value="KLM Royal Dutch Airlines (KL)">KLM Royal Dutch Airlines (KL)</option>
+                            <option value="Korean Air (KE)">Korean Air (KE)</option>
+                            <option value="Lufthansa (LH)">Lufthansa (LH)</option>
+                            <option value="Malaysia Airlines (MH)">Malaysia Airlines (MH)</option>
+                            <option value="Peach Aviation (MM)">Peach Aviation (MM)</option>
+                            <option value="Philippine Airlines (PR)">Philippine Airlines (PR)</option>
+                            <option value="Qantas Airways (QF)">Qantas Airways (QF)</option>
+                            <option value="Qatar Airways (QR)">Qatar Airways (QR)</option>
+                            <option value="Scoot (TR)">Scoot (TR)</option>
+                            <option value="Singapore Airlines (SQ)">Singapore Airlines (SQ)</option>
+                            <option value="Spring Airlines (9C)">Spring Airlines (9C)</option>
+                            <option value="Swiss International (LX)">Swiss International (LX)</option>
+                            <option value="Thai AirAsia (FD)">Thai AirAsia (FD)</option>
+                            <option value="Thai Airways (TG)">Thai Airways (TG)</option>
+                            <option value="Thai Lion Air (SL)">Thai Lion Air (SL)</option>
+                            <option value="Thai VietJet Air (VZ)">Thai VietJet Air (VZ)</option>
+                            <option value="Turkish Airlines (TK)">Turkish Airlines (TK)</option>
+                            <option value="United Airlines (UA)">United Airlines (UA)</option>
+                            <option value="VietJet Air (VJ)">VietJet Air (VJ)</option>
+                            <option value="Vietnam Airlines (VN)">Vietnam Airlines (VN)</option>
+                            <option value="ZIPAIR Tokyo (ZG)">ZIPAIR Tokyo (ZG)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>🗓️ เดือนเดินทาง (เลือกได้หลายเดือน):</label><br>
+                        {% set months = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+                        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'] %}
+                        {% for month in months %}
+                        <label style="display: inline-block; margin-right: 10px;">
+                            <input type="checkbox" name="months[]" value="{{ month }}"> {{ month }}
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <h1>2. ไฮไลท์ทัวร์</h1>
+            <div class="row_sec1">
+                <div class="col_sec1">
+                    <div class="form-group">
+                        <label>📍 เที่ยว:</label>
+                        <input type="text" name="highlight_travel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🛍️ ช้อป:</label>
+                        <input type="text" name="highlight_shop" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🍽️ กิน:</label>
+                        <input type="text" name="highlight_eat" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🏨 ที่พัก:</label>
+                        <select name="highlight_rest" required>
+                            <option value="ที่พัก มาตราฐาน 3 ดาว">ที่พัก มาตราฐาน 3 ดาว</option>
+                            <option value="ที่พัก ระดับ 4 - 5 ดาว">ที่พัก ระดับ 4 - 5 ดาว</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <h1>3. ราคาทัวร์</h1>
+            <div class="form-group">
+                <label>💰 ราคาเริ่มต้น:</label>
+                <input type="number" name="price" required>
+            </div>
+            <div class="detail-block">
+                <table class="meals-table">
+                    <thead>
+                        <tr>
+                            <th>เดินทาง</th>
+                            <th>ราคา</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in range(1, 6) %}
+                        <tr>
+                            <td>
+                                <div class="form-group">
+                                    <input type="text" name="traveldate_{{ i }}">
+                            </td>
+            </div>
+            <td>
+                <div class="form-group">
+                    <input type="number" name="priceperson_{{ i }}">
+            </td>
+    </div>
+    </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+    </div>
+
+    <p><strong>กดคลิกเพื่อคัดลอก</strong></p>
+    <div class="con_iconall">
+        <div class="iconall">
+            <h1 onclick="copyText(this)">❌</h1>
+            <h1 onclick="copyText(this)">✔️</h1>
+            <h1 onclick="copyText(this)">⭐</h1>
+            <h1 onclick="copyText(this)">🌟</h1>
+            <h1 onclick="copyText(this)">❄️</h1>
+            <h1 onclick="copyText(this)">☃️</h1>
+        </div>
+        <div class="iconall">
+            <h1 onclick="copyText(this)">💮</h1>
+            <h1 onclick="copyText(this)">🌸</h1>
+            <h1 onclick="copyText(this)">♨️</h1>
+            <h1 onclick="copyText(this)">✈️</h1>
+            <h1 onclick="copyText(this)">🚗</h1>
+            <h1 onclick="copyText(this)">🚌</h1>
+        </div>
+        <div class="iconall">
+            <h1 onclick="copyText(this)">🎒</h1>
+            <h1 onclick="copyText(this)">🏨</h1>
+            <h1 onclick="copyText(this)">🏯</h1>
+            <h1 onclick="copyText(this)">🍣</h1>
+            <h1 onclick="copyText(this)">🍱</h1>
+            <h1 onclick="copyText(this)">🍲</h1>
+        </div>
+        <div class="iconall">
+            <h1 onclick="copyText(this)">🫕</h1>
+            <h1 onclick="copyText(this)">🍛</h1>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">คัดลอกแล้ว!</div>
+
+    <hr>
+    <h1>4. ตารางมื้ออาหาร</h1>
+    {% for i in range(1, 11) %}
+    <p><strong>ตารางมื้ออาหาร {{ i }}</strong></p>
+    <div class="form-group">
+        <label>วันที่:</label>
+        <input type="text" name="mealdate_{{ i }}">
+    </div>
+    <div class="form-group">
+        <label>รายละเอียด:</label>
+        <textarea id="meal_editor_{{ i }}" name="mealstour_{{ i }}"></textarea>
+    </div>
+    <div class="detail-block">
+        <table class="meals-table">
+            <thead>
+                <tr>
+                    <th>เช้า:</th>
+                    <th>กลางวัน:</th>
+                    <th>เย็น:</th>
+                    <th>ที่พัก:</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input class="text_table" type="text" name="mealsbreakfast_{{ i }}"></td>
+                    <td><input class="text_table" type="text" name="mealslunch_{{ i }}"></td>
+                    <td><input class="text_table" type="text" name="mealsdinner_{{ i }}"></td>
+                    <td><textarea class="text_table" name="mealsaddress_{{ i }}"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
+    <hr>
+    <h1>5. รายละเอียดโปรแกรม</h1>
+    {% for i in range(1, 11) %}
+    <div class="detail-block">
+        <div class="form-group">
+            <label>ไตเติ้ลโปรแกรม:</label>
+            <textarea name="headerdetailed_{{ i }}" id="headerdetailed_{{ i }}"></textarea>
+        </div>
+        <label>รายละเอียด โปรแกรม:</label>
+        <textarea name="detailedinfo_{{ i }}" id="detailedinfo_{{ i }}" rows="4"></textarea>
+    </div>
+    <hr>
+    {% endfor %}
+
+    <div class="form-submit">
+        <button type="submit">💾 บันทึก</button>
+    </div>
+    </form>
+    </div>
+</body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    const inputImage = document.getElementById('image_url');
+    const preview = document.getElementById('preview');
+
+    if (inputImage) {
+        inputImage.addEventListener('change', function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = '#';
+                preview.style.display = 'none';
+            }
+        });
+    }
+
+    document.getElementById('zone_id').addEventListener('change', function () {
+        const zoneId = this.value;
+        const countrySection = document.getElementById('country-section');
+        const container = document.getElementById('countries-checkboxes');
+
+        if (!zoneId) {
+            countrySection.style.display = 'none';
+            container.innerHTML = '';
+            return;
+        }
+
+        countrySection.style.display = 'block';
+        container.innerHTML = 'กำลังโหลด...';
+
+        fetch('/get_countries_by_zone/' + zoneId) // ✅ เปลี่ยน URL ให้ตรงกับ Flask
+            .then(res => res.json())
+            .then(data => {
+                const countries = data.countries || [];
+
+                if (countries.length === 0) {
+                    container.innerHTML = 'ไม่มีประเทศในโซนนี้';
+                    return;
+                }
+
+                let checkboxesHtml = '';
+                countries.forEach(country => {
+                    checkboxesHtml += `
+                    <input type="checkbox" id="country_${country.id}" name="country_id" value="${country.id}">
+                    <label for="country_${country.id}">${country.name}</label><br>
+                `;
+                });
+                container.innerHTML = checkboxesHtml;
+            })
+            .catch(error => {
+                console.error('เกิดข้อผิดพลาดในการโหลดประเทศ:', error);
+                container.innerHTML = 'ไม่สามารถโหลดประเทศได้';
+            });
+    });
+
+    function copyText(el) {
+        const text = el.innerText;
+
+        // พยายามใช้ Clipboard API ก่อน
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`คัดลอก "${text}" แล้ว!`);
+            }).catch(err => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+            const successful = document.execCommand("copy");
+            if (successful) {
+                showToast(`คัดลอก "${text}" แล้ว!`);
+            } else {
+                alert("ไม่สามารถคัดลอกได้");
+            }
+        } catch (err) {
+            alert("เบราว์เซอร์ของคุณไม่รองรับการคัดลอก");
+        }
+
+        document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById("toast");
+        if (toast) {
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2000);
+        }
+    }
+</script>
+
+
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/review.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>ผลงานของเรา เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+    <section id="banner">
+        <div class="banner-background">
+            <img src="/static/img/review/bg_review.jpg" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>ผลงานของเรา</h1>
+            <p>SANTA TRAVEL คือรอยยิ้มและความสุขเราพร้อม ดูแลทริปในฝันของคุณ</p>
+        </div>
+    </section>
+
+    <section id="section1">
+        <h1  class="header_review">ขอบคุณที่ให้เราดูแล</h1>
+        <div class="row_photo" id="AW-gallery"></div>
+        <div class="pagination">
+            <button onclick="prevAWPage()" class="page-btn">&laquo; ก่อนหน้า</button>
+            <span id="AW-page-indicator" class="page-indicator">1</span>
+            <button onclick="nextAWPage()" class="page-btn">ถัดไป &raquo;</button>
+        </div>
+    </section>
+
+    <div id="modalsec1" class="modalsec1">
+        <span class="close" onclick="closeAWModal()">✖</span>
+        <img id="AW-modal-image" src="" alt="ขยายภาพรีวิว">
+    </div>
+
+
+    <hr>
+    <section id="section2">
+        <h1 class="header_review">รีวิวดีๆ จากลูกค้าคนสำคัญ</h1>
+
+        <div class="row_photo" id="chat-gallery">
+        </div>
+
+        <div class="pagination">
+            <button onclick="prevChatPage()" class="page-btn">&laquo; ก่อนหน้า</button>
+            <span id="chat-page-indicator" class="page-indicator">1</span>
+            <button onclick="nextChatPage()" class="page-btn">ถัดไป &raquo;</button>
+        </div>
+
+    </section>
+
+    <div id="modalsec2" class="modalsec2">
+        <span class="close" onclick="closeChatModal()">✖</span>
+        <img id="chat-modal-image" src="" alt="ขยายภาพรีวิว">
+    </div>
+
+    <hr>
+    <section id="section3">
+        <h1 class="header_review">อัลบั้มรวมภาพประทับใจ</h1>
+        <div class="album-container" id="album-list"></div>
+
+        <div class="pagination" style="text-align:center; margin-top:20px;">
+            <button onclick="prevPage()" class="page-btn">&laquo; ก่อนหน้า</button>
+            <span id="page-indicator" class="page-indicator">1</span>
+            <button onclick="nextPage()" class="page-btn">ถัดไป &raquo;</button>
+        </div>
+    </section>
+
+    <div id="modal" class="modal">
+        <span class="close" onclick="closeModal()">✖</span>
+        <img id="modal-image" src="" alt="แสดงภาพ">
+
+        <div class="modal-controls">
+            <button class="page-btn" onclick="prevImage()">❮</button>
+            <div id="modal-counter" class="modal-counter">1 / 1</div>
+            <button class="page-btn" onclick="nextImage()">❯</button>
+        </div>
+    </div>
+
+
+
+    {% include 'partials/footer.html' %}
+</body>
+<script src="/static/js/review.js"></script>
+
+</html>

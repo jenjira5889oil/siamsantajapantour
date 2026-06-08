@@ -1,0 +1,44 @@
+<link rel="stylesheet" href="/static/css/review001.css">
+<section id="section7">
+    <p class="header_sec5_1">ภาพความประทับใจจาก<span>ลูกค้าที่น่ารัก</span></p>
+    <div class="section7_1">
+        <button class="carousel-nav_sec7 left" onclick="moveSlideSec7(-1)">&#8592;</button>
+        <div class="carousel-wrapper_sec7">
+            <div class="carousel-track_sec7" id="carouselTrackSec7">
+                <div class="col_sec7_1"><img src="/static/img/review/AW/001.jpg" alt="001"></div>
+                <div class="col_sec7_1"><img src="/static/img/review/AW/002.jpg" alt="002"></div>
+                <div class="col_sec7_1"><img src="/static/img/review/AW/003.jpg" alt="003"></div>
+                <div class="col_sec7_1"><img src="/static/img/review/AW/004.jpg" alt="004"></div>
+                <div class="col_sec7_1"><img src="/static/img/review/AW/005.jpg" alt="005"></div>
+                <div class="col_sec7_1"><img src="/static/img/review/AW/006.jpg" alt="006"></div>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-nav_sec7 right" onclick="moveSlideSec7(1)">&#8594;</button>
+    <div class="btn_wrapper_sec7">
+        <p>ดูรีวิวลูกค้าที่เดินทางกับ <span>SIAMSANTA JAPAN TOUR</span></p>
+        <a href="{{ url_for('review') }}" class="button_readmore_sec7">ดูรีวิวลูกค้าของเรา</a>
+    </div>
+</section>
+<script>
+    
+let currentIndexSec7 = 0;
+
+function moveSlideSec7(direction) {
+  const track = document.getElementById('carouselTrackSec7');
+  const card = track.querySelector('.col_sec7_1');
+  const cardStyle = window.getComputedStyle(card);
+  const cardWidth = card.offsetWidth + parseFloat(cardStyle.marginRight);
+  const totalCards = track.querySelectorAll('.col_sec7_1').length;
+  const visibleCards = 3;
+  const maxIndex = totalCards - visibleCards;
+
+  currentIndexSec7 += direction;
+  if (currentIndexSec7 < 0) currentIndexSec7 = 0;
+  if (currentIndexSec7 > maxIndex) currentIndexSec7 = maxIndex;
+
+  const offset = currentIndexSec7 * cardWidth;
+  track.style.transform = `translateX(-${offset}px)`;
+}
+
+</script>

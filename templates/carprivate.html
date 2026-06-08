@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/carprivate.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>รถนำเที่ยวญี่ปุ่นส่วนตัว เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+    <section id="banner">
+        <div class="banner-background">
+             <img src="/static/img/homenewver/bg_car.jpg" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>รถนำเที่ยวญี่ปุ่นส่วนตัว</h1>
+            <p>จัดโปรแกรมทัวร์อย่างอิสระ ทุกสไตล์การเที่ยว ครบจบในทริปเดียว</p>
+        </div>
+    </section>
+    
+    <div class="container_all">
+        <div class="all_banname_car">
+            <div class="col1">
+                <button class="headcar" onclick="showContent('voxy')">
+                    <div class="group_headname">
+                        <h1 class="headname">ECO CAR</h1>
+                    </div>
+                    <div class="group_headimgcar">
+                        <img class="headimgcar" src="/static/img/car/voxy/byd.webp" alt="">
+                    </div>
+                </button>
+                <button class="headcar" onclick="showContent('alphard')">
+                    <div class="group_headname">
+                        <h1 class="headname">ALPHARD</h1>
+                    </div>
+                    <div class="group_headimgcar">
+                        <img class="headimgcar" src="/static/img/car/alphard/alphard.png" alt="">
+                    </div>
+                </button>
+                <button class="headcar" onclick="showContent('van')">
+                    <div class="group_headname">
+                        <h1 class="headname">VAN HIACE</h1>
+                    </div>
+                    <div class="group_headimgcar">
+                        <img class="headimgcar" src="/static/img/car/van/van.png" alt="">
+                    </div>
+                </button>
+            </div>
+            <div class="col2">
+                <button class="headcar" onclick="showContent('micro')">
+                    <div class="group_headname">
+                        <h1 class="headname">MICRO BUS</h1>
+                    </div>
+                    <div class="group_headimgcar">
+                        <img class="headimgcar" src="/static/img/car/microbus/Mini Bus.png" alt="">
+                    </div>
+                </button>
+                <button class="headcar" onclick="showContent('bus')">
+                    <div class="group_headname">
+                        <h1 class="headname">BUS</h1>
+                    </div>
+                    <div class="group_headimgcar">
+                        <img class="headimgcar" src="/static/img/car/bus/bus.png" alt="">
+                    </div>
+                </button>
+                <button class="headcar" onclick="showContent('fullbus')">
+                    <div class="group_headname">
+                        <h1 class="headname">Full Size Bus</h1>
+                    </div>
+                    <div class="group_headimgcar">
+                        <img class="headimgcar" src="/static/img/car/fullbus/Full Size Bus.png" alt="">
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <div class="content_sec1" id="voxy">
+            <div class="all_con_sec1">
+                <div class="content_sec1_1">
+                    <div class="container_img_text">
+                        <div class="content_sec2_1">
+
+                            <div class="textcontent_sec1">
+                                <h1 class="header_sec1">ECO CAR</h1>
+                                <p class="text_content_sec1_p">เหมาะสำหรับครอบครัวหรือกลุ่มเพื่อนที่ต้องการรถที่ขับสบาย
+                                    มีความหรูหรา
+                                    และสามารถใช้งานได้ทั้งในเมืองและต่างจังหวัด
+                                    นอกจากนี้ยังเหมาะสำหรับนำเที่ยวไปยังสถานที่ท่องเที่ยวต่าง ๆ เช่น ภูเขา ทะเล
+                                    หรือการเดินทางตามถนนที่ต้องการความสะดวกสบายตลอดเส้นทาง</p>
+                            </div>
+                            <div class="imgcontent_sec1">
+                                <img src="/static/img/car/voxy/new-atto3-frost-white copy.webp" alt="">
+                            </div>
+                        </div>
+                        <div class="content_sec2_2">
+                            <div class="content_sec2">
+                                <div class="row1_sec2">
+                                    <div class="col2_row1">
+                                        <div class="group_col2">
+
+                                            <div class="group_textcol2">
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/seat.png" alt="">
+                                                    <h3>รองรับ 2 ที่นั่ง</h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/luggage.png" alt="">
+                                                    <h3>รองรับสัมภาระกระเป๋าเดินทางขนาด 24 นิ้ว ไม่เกิน 3 ใบ</h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/china_2755851.png" alt="">
+                                                    <h3>บริการตามเมืองที่ท่านไป กรณีข้ามเมืองอาจมีรายละเอียดเพิ่มเติม
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="group_textcol2_2">
+                                            <div class="head_col2_2">
+                                                <h1>สิ่งที่รวมแล้วในอัตราค่าบริการ</h1>
+                                            </div>
+                                            <div class="group_box">
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_1.png" alt="">
+                                                    <p>คนขับส่วนตัว</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_2.png" alt="">
+                                                    <p>ค่าที่จอด</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_3.png" alt="">
+                                                    <p>ค่าทางด่วน</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_4.png" alt="">
+                                                    <p>ค่าน้ำมัน</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content_sec1" id="alphard">
+            <div class="all_con_sec1">
+                <div class="content_sec1_1">
+                    <div class="container_img_text">
+                        <div class="content_sec2_1">
+
+                            <div class="textcontent_sec1">
+                                <h1 class="header_sec1">ALPHARD | VELLFIRE</h1>
+                                <p class="text_content_sec1_p">เหมาะสำหรับการเดินทางท่องเที่ยวทั้งในและต่างจังหวัด
+                                    ด้วยความสบายภายในห้องโดยสารและความปลอดภัยที่สูง
+                                    ทำให้ผู้โดยสารรู้สึกผ่อนคลายตลอดการเดินทาง
+                                    ด้วยความหรูหราและความสะดวกสบาย
+                                    เป็นตัวเลือกที่เหมาะสำหรับนักท่องเที่ยวที่ต้องการการเดินทางแบบพรีเมียม</p>
+                            </div>
+                            <div class="imgcontent_sec1">
+                                <img src="/static/img/car/alphard/alphard2.webp" alt="">
+                            </div>
+                        </div>
+                        <div class="content_sec2_2">
+                            <div class="content_sec2">
+                                <div class="row1_sec2">
+                                    <div class="col2_row1">
+                                        <div class="group_col2">
+
+                                            <div class="group_textcol2">
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/seat.png" alt="">
+                                                    <h3>รองรับ 3-5 ที่นั่ง</h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/luggage.png" alt="">
+                                                    <h3>รองรับสัมภาระกระเป๋าเดินทางขนาด 24 นิ้ว ไม่เกิน 5 ใบ</h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/china_2755851.png" alt="">
+                                                    <h3>บริการตามเมืองที่ท่านไป กรณีข้ามเมืองอาจมีรายละเอียดเพิ่มเติม
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="group_textcol2_2">
+                                            <div class="head_col2_2">
+                                                <h1>สิ่งที่รวมแล้วในอัตราค่าบริการ</h1>
+                                            </div>
+                                            <div class="group_box">
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_1.png" alt="">
+                                                    <p>คนขับ</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_2.png" alt="">
+                                                    <p>ค่าที่จอด</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_3.png" alt="">
+                                                    <p>ค่าทางด่วน</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_4.png" alt="">
+                                                    <p>ค่าน้ำมัน</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 
+                <div class="section_img">
+                    <div class="section_img_col1">
+                        <img src="/static/img/car/alphard/ALPHARD01.jpg" alt="">
+                        <img src="/static/img/car/alphard/ALPHARD02.jpg" alt="">
+                    </div>
+                    <div class="section_img_col2">
+                        <img src="/static/img/car/alphard/ALPHARD03.jpg" alt="">
+                        <img src="/static/img/car/alphard/ALPHARD04.jpg" alt="">
+                    </div>
+                    <div class="section_img_col3">
+                        <img src="/static/img/car/alphard/ALPHARD05.jpg" alt="">
+                        <img src="/static/img/car/alphard/ALPHARD06.jpg" alt="">
+                    </div>
+                </div>
+                -->
+            </div>
+        </div>
+        <div class="content_sec1" id="van">
+            <div class="all_con_sec1">
+                <div class="content_sec1_1">
+                    <div class="container_img_text">
+                        <div class="content_sec2_1">
+
+                            <div class="textcontent_sec1">
+                                <h1 class="header_sec1">VAN HIACE</h1>
+                                <p class="text_content_sec1_p">
+                                    เหมาะสำหรับการพาครอบครัวใหญ่หรือกลุ่มเพื่อนเดินทางไปยังสถานที่ท่องเที่ยวต่าง ๆ เช่น
+                                    ภูเขา น้ำตก หรือชายหาด รวมถึงการเดินทางไกลที่ต้องใช้เวลาหลายชั่วโมง
+                                    เป็นตัวเลือกที่เหมาะสำหรับการเดินทางไกล
+                                    ทั้งการขับในเมืองและออกไปท่องเที่ยวตามต่างจังหวัด Hiace
+                                    ยังเหมาะสำหรับการใช้งานเพื่อธุรกิจทัวร์หรือการพานักท่องเที่ยวไปยังสถานที่ต่าง ๆ</p>
+                            </div>
+
+                            <div class="imgcontent_sec1">
+                                <img src="/static/img/car/van/van2.webp" alt="">
+                            </div>
+                        </div>
+                        <div class="content_sec2_2">
+                            <div class="content_sec2">
+                                <div class="row1_sec2">
+                                    <div class="col2_row1">
+                                        <div class="group_col2">
+
+                                            <div class="group_textcol2">
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/seat.png" alt="">
+                                                    <h3>รองรับ 6-9 ที่นั่ง</h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/luggage.png" alt="">
+                                                    <h3>รองรับสัมภาระกระเป๋าเดินทางขนาด 24 นิ้ว ไม่เกิน 9 ใบ</h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/china_2755851.png" alt="">
+                                                    <h3>บริการตามเมืองที่ท่านไป กรณีข้ามเมืองอาจมีรายละเอียดเพิ่มเติม
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="group_textcol2_2">
+                                            <div class="head_col2_2">
+                                                <h1>สิ่งที่รวมแล้วในอัตราค่าบริการ</h1>
+                                            </div>
+                                            <div class="group_box">
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_1.png" alt="">
+                                                    <p>คนขับ</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_2.png" alt="">
+                                                    <p>ค่าที่จอด</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_3.png" alt="">
+                                                    <p>ค่าทางด่วน</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_4.png" alt="">
+                                                    <p>ค่าน้ำมัน</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--
+                <div class="section_img">
+                    <div class="section_img_col1">
+                        <img src="/static/img/car/van/van01.jpg" alt="">
+                        <img src="/static/img/car/van/van02.jpg" alt="">
+                    </div>
+                    <div class="section_img_col2">
+                        <img src="/static/img/car/van/van03.jpg" alt="">
+                        <img src="/static/img/car/van/van04.jpg" alt="">
+                    </div>
+                    <div class="section_img_col3">
+                        <img src="/static/img/car/van/van05.jpg" alt="">
+                        <img src="/static/img/car/van/van06.jpg" alt="">
+
+                    </div>
+                </div>
+                 -->
+            </div>
+        </div>
+        <div class="content_sec1" id="micro">
+            <div class="all_con_sec1">
+                <div class="content_sec1_1">
+                    <div class="container_img_text">
+                        <div class="content_sec2_1">
+
+                            <div class="textcontent_sec1">
+                                <h1 class="header_sec1">MICRO BUS</h1>
+                                <p class="text_content_sec1_p">
+                                    เหมาะสำหรับการเดินทางในกลุ่มใหญ่ เช่น การพาคณะนักเรียนไปทัศนศึกษา
+                                    หรือการพาพนักงานบริษัทไปสัมมนา รวมถึงการเดินทางท่องเที่ยวตามสถานที่สำคัญต่าง ๆ
+                                    รองรับผู้โดยสารจำนวนมากในคันเดียว ทำให้ลดความจำเป็นในการใช้รถหลายคัน
+                                    ประหยัดค่าใช้จ่ายเมื่อเดินทางเป็นกลุ่ม
+                                    เพราะสามารถใช้รถคันเดียวในการพาทั้งคณะไปท่องเที่ยว</p>
+                            </div>
+                            <div class="imgcontent_sec1">
+                                <img src="/static/img/car/microbus/Mini Bus2.webp" alt="">
+                            </div>
+                        </div>
+                        <div class="content_sec2_2">
+                            <div class="content_sec2">
+                                <div class="row1_sec2">
+                                    <div class="col2_row1">
+                                        <div class="group_col2">
+
+                                            <div class="group_textcol2">
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/seat.png" alt="">
+                                                    <h3>รองรับ 10-15 ที่นั่ง</h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/luggage.png" alt="">
+                                                    <h3>รองรับสัมภาระกระเป๋าเดินทางท่านละ 1 ใบ
+                                                    </h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/china_2755851.png" alt="">
+                                                    <h3>บริการตามเมืองที่ท่านไป กรณีข้ามเมืองอาจมีรายละเอียดเพิ่มเติม
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="group_textcol2_2">
+                                            <div class="head_col2_2">
+                                                <h1>สิ่งที่รวมแล้วในอัตราค่าบริการ</h1>
+                                            </div>
+                                            <div class="group_box">
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_1.png" alt="">
+                                                    <p>คนขับ</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_2.png" alt="">
+                                                    <p>ค่าที่จอด</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_3.png" alt="">
+                                                    <p>ค่าทางด่วน</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_4.png" alt="">
+                                                    <p>ค่าน้ำมัน</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 
+                <div class="section_img">
+                    <div class="section_img_col1">
+                        <img src="/static/img/car/microbus/MB01.jpg" alt="">
+                        <img src="/static/img/car/microbus/MB04.jpg" alt="">
+                    </div>
+                    <div class="section_img_col2">
+                        <img src="/static/img/car/microbus/MB02.jpg" alt="">
+                        <img src="/static/img/car/microbus/MB05.jpg" alt="">
+                    </div>
+                    <div class="section_img_col3">
+                        <img src="/static/img/car/microbus/MB03.jpg" alt="">
+                        <img src="/static/img/car/microbus/MB06.jpg" alt="">
+                    </div>
+                </div>
+                -->
+            </div>
+        </div>
+        <div class="content_sec1" id="bus">
+            <div class="all_con_sec1">
+                <div class="content_sec1_1">
+                    <div class="container_img_text">
+                        <div class="content_sec2_1">
+
+                            <div class="textcontent_sec1">
+                                <h1 class="header_sec1">BUS</h1>
+                                <p class="text_content_sec1_p">
+                                    เหมาะสำหรับการท่องเที่ยวกลุ่มใหญ่ เช่น คณะนักเรียน นักท่องเที่ยวกลุ่มใหญ่
+                                    หรือกลุ่มพนักงานที่ต้องการเดินทางไปสัมมนาหรือท่องเที่ยวพักผ่อนในสถานที่ต่าง ๆ
+                                    ที่นั่งของรถบัสออกแบบให้นั่งสบาย เบาะนั่งสามารถปรับเอนหลังได้
+                                    และมีพื้นที่วางขาที่กว้างพอสำหรับการเดินทางระยะยาว
+                                    ยังเป็นตัวเลือกที่ดีสำหรับการเดินทางขององค์กรหรือบริษัทที่ต้องการพาพนักงานไปยังสถานที่ทำกิจกรรมทางธุรกิจ
+                                    หรือการประชุมสัมมนา</p>
+                            </div>
+                            <div class="imgcontent_sec1">
+                                <img src="/static/img/car/bus/bus2.webp" alt="">
+                            </div>
+                        </div>
+                        <div class="content_sec2_2">
+                            <div class="content_sec2">
+                                <div class="row1_sec2">
+                                    <div class="col2_row1">
+                                        <div class="group_col2">
+
+                                            <div class="group_textcol2">
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/seat.png" alt="">
+                                                    <h3>รองรับ 16 – 25 ที่นั่ง</h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/luggage.png" alt="">
+                                                    <h3>รองรับสัมภาระกระเป๋าเดินทางขนาด 24 นิ้ว ท่านละ 1 ใบ
+                                                    </h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/china_2755851.png" alt="">
+                                                    <h3>บริการตามเมืองที่ท่านไป กรณีข้ามเมืองอาจมีรายละเอียดเพิ่มเติม
+                                                    </h3>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="group_textcol2_2">
+                                            <div class="head_col2_2">
+                                                <h1>สิ่งที่รวมแล้วในอัตราค่าบริการ</h1>
+                                            </div>
+                                            <div class="group_box">
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_1.png" alt="">
+                                                    <p>คนขับ</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_2.png" alt="">
+                                                    <p>ค่าที่จอด</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_3.png" alt="">
+                                                    <p>ค่าทางด่วน</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_4.png" alt="">
+                                                    <p>ค่าน้ำมัน</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 
+                <div class="section_img">
+                    <div class="section_img_col1">
+                        <img src="/static/img/car/bus/bus01.jpg" alt="">
+                        <img src="/static/img/car/bus/bus04.jpg" alt="">
+                    </div>
+                    <div class="section_img_col2">
+                        <img src="/static/img/car/bus/bus02.jpg" alt="">
+                        <img src="/static/img/car/bus/bus05.jpg" alt="">
+                    </div>
+                    <div class="section_img_col3">
+                        <img src="/static/img/car/bus/bus03.jpg" alt="">
+                    </div>
+                </div>
+                -->
+            </div>
+        </div>
+        <div class="content_sec1" id="fullbus">
+            <div class="all_con_sec1">
+                <div class="content_sec1_1">
+                    <div class="container_img_text">
+                        <div class="content_sec2_1">
+
+                            <div class="textcontent_sec1">
+                                <h1 class="header_sec1">FULL SIZE BUS</h1>
+                                <p class="text_content_sec1_p">
+                                    Full Size Bus
+                                    เป็นตัวเลือกที่ยอดเยี่ยมสำหรับการเดินทางท่องเที่ยวที่ต้องการความสะดวกสบายสูงสุดและสามารถรองรับผู้โดยสารจำนวนมาก
+                                    เหมาะสำหรับการจัดทัวร์หมู่คณะ การเดินทางของบริษัท
+                                    หรือการเดินทางในกลุ่มครอบครัวใหญ่ที่ต้องการความสบายและความปลอดภัยสูงสุด</p>
+                            </div>
+                            <div class="imgcontent_sec1">
+                                <img src="/static/img/car/fullbus/Full Size Bus2.webp" alt="">
+                            </div>
+                        </div>
+                        <div class="content_sec2_2">
+                            <div class="content_sec2">
+                                <div class="row1_sec2">
+                                    <div class="col2_row1">
+                                        <div class="group_col2">
+
+                                            <div class="group_textcol2">
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/seat.png" alt="">
+                                                    <h3>รองรับ 26 – 35 ที่นั่ง</h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/luggage.png" alt="">
+                                                    <h3>รองรับสัมภาระกระเป๋าเดินทางขนาด 24 นิ้ว ท่านละ 1 ใบ
+                                                    </h3>
+                                                </div>
+                                                <div class="text_col2">
+                                                    <img src="/static/img/car/china_2755851.png" alt="">
+                                                    <h3>บริการตามเมืองที่ท่านไป กรณีข้ามเมืองอาจมีรายละเอียดเพิ่มเติม
+                                                    </h3>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="group_textcol2_2">
+                                            <div class="head_col2_2">
+                                                <h1>สิ่งที่รวมแล้วในอัตราค่าบริการ</h1>
+                                            </div>
+                                            <div class="group_box">
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_1.png" alt="">
+                                                    <p>คนขับ</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_2.png" alt="">
+                                                    <p>ค่าที่จอด</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_3.png" alt="">
+                                                    <p>ค่าทางด่วน</p>
+                                                </div>
+                                                <div class="group_boximg">
+                                                    <img src="/static/img/car/Layer_4.png" alt="">
+                                                    <p>ค่าน้ำมัน</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--
+                <div class="section_img">
+                    <div class="section_img_col1">
+                        <img src="/static/img/car/fullbus/fb01.jpg" alt="">
+                        <img src="/static/img/car/fullbus/fb02.jpg" alt="">
+                    </div>
+                    <div class="section_img_col2">
+                        <img src="/static/img/car/fullbus/fb03.jpg" alt="">
+                        <img src="/static/img/car/fullbus/fb04.jpg" alt="">
+                    </div>
+                    <div class="section_img_col3">
+                        <img src="/static/img/car/fullbus/fb05.jpg" alt="">
+                        <img src="/static/img/car/fullbus/fb06.jpg" alt="">
+
+                    </div>
+                </div>
+                -->
+            </div>
+        </div>
+
+        <div class="slider-wrapper">
+            <button class="nav prev">&#10094;</button>
+            <div class="slider-container">
+                <div class="slider">
+                    <img src="/static/img/car/BYD-.png" alt="Image 1">
+                    <img src="/static/img/car/caralphard.png" alt="Image 2">
+                    <img src="/static/img/car/carbenz.png" alt="Image 3">
+                    <img src="/static/img/car/cargl8.png" alt="Image 4">
+                    <img src="/static/img/car/carvan.png" alt="Image 5">
+                    <img src="/static/img/car/carmicrobus.png" alt="Image 6">
+                    <img src="/static/img/car/carbus.png" alt="Image 7">
+                    <img src="/static/img/car/carfullbus.png" alt="Image 8">
+                </div>
+            </div>
+            <button class="nav next">&#10095;</button>
+        </div>
+
+        <div class="container_3">
+            <div class="content_sec3">
+                <div class="content_button_sec3">
+                    <button class="button_sec3 active" onclick="showContent_sec3('button1', this)">
+                        เงื่อนไขการให้บริการ
+                    </button>
+                    <button class="button_sec3" onclick="showContent_sec3('button2', this)">
+                        วิธีการจอง
+                    </button>
+                    <button class="button_sec3" onclick="showContent_sec3('button3', this)">
+                        เงื่อนไขการยกเลิก
+                    </button>
+                    <button class="button_sec3" onclick="showContent_sec3('button4', this)">
+                        รายละเอียดเพิ่มเติม
+                    </button>
+                </div>
+                <div class="content_sec3_2" id="button1">
+                    <div class="content_sec3_3">
+                        <div class="container_text_3">
+                            <h1>เงื่อนไขการให้บริการรถเช่าส่วนตัวพร้อมคนขับกับสยามซานต้า</h1>
+                            <ul>ในการใช้บริการรถเช่าเที่ยวญี่ปุ่นแบบส่วนตัวพร้อมคนขับ มีเงื่อนไขต่าง ๆ
+                                ดังต่อไปนี้
+                                <li>1. ให้บริการวันละ 12 ชั่วโมง โดยนับจากเวลานัดหมาย เช่นนัดเวลา 08:00 น.
+                                    แต่ออกรถเวลา
+                                    09:00 น.
+                                    การให้บริการจะนับตั้งแต่ 08:00 น. และจะสิ้นสุดลงในเวลาไม่เกิน 20:00 น.
+                                    แม้จะยังไม่ครบ 12
+                                    ชั่วโมงก็ตาม</li>
+                                <li>2. ให้บริการในแต่ละวันไม่เกิน 21:00 น. โดยไม่นับจำนวนชั่วโมง</li>
+                                <li>3. ระยะทางที่ให้บริการวันละไม่เกิน 400 กิโลเมตร</li>
+                            </ul>
+                        </div>
+                        <div class="container_text_3">
+                            <p>(การจำกัดระยะทางและเวลาให้บริการในแต่ละวันไว้
+                                เพื่อไม่ให้ลูกค้าและพนักงานขับเหนื่อยล้ากับการเดินทางมากเกินไป
+                                โดยเฉพาะพนักงานขับรถจำเป็นต้องพักผ่อนอย่างเพียงพอ
+                                เพื่อให้ร่างกายพร้อมที่จะให้บริการลูกค้าในวันถัดไป
+                                หรือหากในแต่ละวันนั่งรถระยะทางไกลโอกาสในการเที่ยวชมสถานที่ต่างๆ จะลดน้อยลงไป)
+                            </p>
+                            <p><strong>หมายเหตุ</strong></p>
+                            <p>กรณีใช้รถเกินเงื่อนไขในแต่ละวัน คนขับรถจะแจ้งให้ลูกค้าทราบก่อนทุกครั้ง
+                                เพื่อให้ลูกค้าได้พิจารณา และต้องขึ้นกับความสมัครใจของคนขับรถด้วย
+                                แม้บริการบริการของลูกค้าจะสิ้นสุดลงวันนี้
+                                ในวันถัดไปคนขับอาจต้องไปให้บริการลูกค้าท่านอื่นต่อ
+                                ดังนั้นคนขับต้องได้รับการพักผ่อนอย่างเพียงพอ</p>
+                        </div>
+                        <div class="container_text_3_1">
+                            <ul>
+                                <li>4. ลูกค้าใหม่จะไม่สามารถเลือกคนขับ
+                                    แต่เลือกได้ว่าต้องการคนขับไทยหรือญี่ปุ่นหรือชาติอื่น</li>
+                                <li>5. งดรับประทานอาหาร และเครื่องดื่มในรถ ยกเว้นน้ำดื่ม และนมสำหรับเด็ก</li>
+                                <li>6. งดนำสิ่งของผิดกฎหมายอย่างเช่น อาวุธ สารเสพติด มีด กรรไกร
+                                    ไม่ว่าจะใส่ไว้ในกระเป๋าเดินทางหรือกระเป๋าใส่ของใช้ส่วนตัว</li>
+                                <li>7. เมื่อขึ้นมาบนรถแล้วจะต้องรัดเข็มขัดทุกที่นั่ง</li>
+                                <li>8. เด็กเล็กอายุไม่เกิน 3 ขวบต้องนั่งเบาะพิเศษ Car chilld Seat</li>
+                                <li>9. เด็กอายุ 4-6 ขวบต้องนั่งเบาะพิเศษแบบ Junior Seat</li>
+                                <li>10. ก่อนรถออกผู้โดยสารทุกท่านจะต้องนั่งประจำที่และรัดเข็มขัด</li>
+                                <li>11. ไม่ลุกจากที่นั่งเมื่อรถเคลื่อนตัวแล้ว</li>
+                                <li>12. หากไม่ปฏิบัติตามคำแนะนำด้านความปลอดภัย
+                                    พนักงานขับรถก็จะรอจนกว่าผู้โดยสารจะดำเนินการเรียบร้อยจึงจะออกเดินทางต่อไป
+                                </li>
+                                <li>13. แม้จะเสียเวลาโดยรวม ไม่ว่าสาเหตุใด
+                                    จะไม่มีการใช้ความเร็วเกินกว่าที่กฎหมายกำหนดหากไม่มีป้ายจำกัดความเร็วจะใช้ความเร็วได้ไม่เกิน
+                                    60 กิโลเมตรต่อชั่วสำหรับทางธรรมดาซึ่งจะมีป้ายจำกัดความเร็วไว้เช่น 30 40 50
+                                    ซึ่งต้องขับตามป้ายจำกัดความเร็ว และ 80 – 120 กิโลเมตรต่อชั่วโมงสำหรับทางด่วน
+                                    ซึ่งทางด่วนแต่ละสายใช้ความเร็วได้ไม่เท่ากัน ขึ้นกับสภาพถนน
+                                    สภาพภูมิอากาศในขณะนั้น
+                                    โดยจะมีป้ายกำกับความเร็วไว้อย่างชัดเจน
+                                    หากไม่มีป้ายกำกับไว้จะใช้ความเร็วได้ไม่เกิน
+                                    80 กิโลเมตรต่อชั่วโมง</li>
+                                <li>14.ทางแยกต่าง ๆ ที่มีสัญญาณไฟจะไม่มีเลี้ยวซ้ายผ่านตลอดแบบไทย
+                                    ยกเว้นบางแยกเท่านั้นซึ่งจะมีป้ายกำกับชัดเจนหรือมีเกาะกลางระหว่างทางหลักกัลทางที่จะเลี้ยวไปอย่างชัดเจน
+                                </li>
+                                <li>15.
+                                    เมื่อมีคนข้ามถนนต้องรอให้คนข้ามผ่านไปแล้วอย่างปลอดภัยเท่านั้นรถจึงจะเคลื่อนผ่านทางม้าลายได้
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="content_sec3_2" id="button2" style="display: none;">
+                    <div class="content_sec3_3">
+                        <div class="container_text_3">
+                            <h1>วิธีการจองและลำดับการจองรถเช่าพร้อมคนขับ</h1>
+                            <ul>
+                                <li>1. ลูกค้าแจ้งจำนวนผู้โดยสาร พื้นที่ใช้บริการ และวันที่ใช้บริการ</li>
+                                <li>2. บริษัทฯ ทำการเสนอราคา</li>
+                                <li>3. ลูกค้าชำระเงินมัดจำ</li>
+                                <li>4. บริษัทฯ แจ้งชื่อและวิธีการติดต่อนัดหมายกับพนักงานขับรถ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="content_sec3_2" id="button3" style="display: none;">
+                    <div class="content_sec3_3">
+                        <div class="container_text_3">
+                            <h1>เงื่อนไขการยกเลิกการจองและคืนเงิน</h1>
+                            <p>
+                                กรณีลูกค้ายกเลิก อาจมีผลกระทบต่อการทำงาน เนื่องจาก
+                                เมื่อเราได้รับการจองจากลูกค้าก็จะต้องจัดหาคนขับและเตรียมความพร้อมของรถไว้ให้เหมาะสมกับจำนวนลูกค้า
+                                เส้นทางที่เดินทาง เพื่อความสะดวกของกลุ่มลูกค้า
+                                ดังนั้นในช่วงของการท่องเที่ยวจะมีลูกค้าเข้ามาใช้บริการเป็นจำนวนมาก
+                                พนักงานประจำของบริษัทอาจไม่เพียงพอจึงต้องจัดหาจากภายนอกมาช่วยเสริมบริการ
+                                โดยเราได้ผ่านขั้นตอนการขั้นกรองมาตรฐานก่อนอย่างละเอียดตามเกณฑ์ของบริษัทแล้ว
+                                หากถูกยกเลิกทางเราจะต้องจ่ายชดเชยค่าเสียโอกาสให้แก่คนขับในการที่มารับงานเสริมในช่วงนั้น
+                                ดังนั้นจำต้องมีหลักเกณฑ์เกี่ยวกับการยกเลิกการจองไว้
+                                เพื่อให้ผู้เช่าได้ทำความเข้าใจก่อนเช่ารถส่วนตัวพร้อมคนขับ ดังนี้
+                            </p>
+                            <ul>
+                                <li>1. ยกเลิก 30 วันขึ้นไป หากลูกค้าแจ้งยกเลิก ก่อนถึงวันใช้บริการ 30 วันขึ้นไป
+                                    ลูกค้าจะได้รับเงินมัดจำคืน 100% แบบไม่มีเงื่อนไขภายใน 24
+                                    ชั่วโมงหลังจากทางเรารับทราบการบอกเลิก</li>
+                                <li>2. ยกเลิก 15 – 29 วัน หากลูกค้าแจ้งเลิกก่อนถึงวันใช้บริการ 15 – 29
+                                    วันก่อนถึงวันใช้บริการ จะได้รับเงินคืนครึ่งหนึ่งของยอดเงินมัดจำ หรือคืนเพียง
+                                    50%
+                                </li>
+                                <li>3. ยกเลิก 7 – 14 วัน หากลูกค้าแจ้งยกเลิก 7 – 14 วัน จะไม่ได้รับเงินคืน
+                                    แต่จะสามารถเลื่อนการเดินออกไปได้</li>
+                                <li>4. ยกเลิก 0 – 6 วัน หากลูกค้าแจ้งยกเลิกก่อนใช้บริการ 0 – 6
+                                    วันจะไม่ได้รับเงินค่ามัดคืน และเลื่อนการเดินทางไม่ได้
+                                    กรณีมีเหตุหลายอย่างที่จะไม่คืนเงินค่ามัดจำ
+                                    เพราะอาจจะมีค่าใช้จ่ายบางอย่างที่ได้ชำระไว้แล้วไม่สามารถขอคืนได้</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="content_sec3_2" id="button4" style="display: none;">
+                    <div class="content_sec3_3">
+                        <div class="container_text_3">
+                            <ul>
+                                <li>– ให้บริการรถตามจำนวนที่นั่งรถที่เพียงพอเท่านั้น
+                                    ไม่สามารถเสริมได้เนื่องจากความปลอดภัยของผู้เดินทาง</li>
+                                <li>– กรุณาเตรียมสัมภาระให้พอดีกับขนาดรถที่เลือก
+                                    เนื่องจากบางรุ่นมีที่วางสัมภาระในจำนวนจำกัด</li>
+                                <li>– บริการรถเช่าส่วนตัวตามจำนวนสมาชิกที่แจ้งจองเท่านั้น </li>
+                                <li>– ไม่มีการบังคับค่าทิปพนักงานขับ ไม่มีการบังคับจุดจอดซื้อของ</li>
+                                <li>– ค่าบริการเมื่อตกลงเช่ารถส่วนตัวพร้อมคนขับแล้ว
+                                    จะครอบคลุมค่าใช้จ่ายเกี่ยวกับการเดินทางทั้งหมด อาทิเช่น ค่าน้ำมัน ค่าทางด่วน
+                                    ค่าผ่านทาง ค่าที่จอดรถ(ถ้ามี) เป็นต้น</li>
+                                <li>– มีประกันการเดินทางครอบคลุมทุกท่านที่ร่วมทริป ตลอดการเดินทางกับเรา</li>
+                                <li>– พนักงานขับสามารถช่วยเหลือในเรื่องของการยกสัมภาระได้ในบางครั้งเท่านั้น
+                                    เนื่องจากบางสถานที่คนขับไม่สามารถลงได้รถได้ ต้องเฝ้ารถตลอดเวลา</li>
+                                <li>– พนักงานขับรถของสยามซานต้า สามารถให้คำแนะเกี่ยวกับอาหารการกิน
+                                    สถานที่ท่องเที่ยว
+                                    แหล่งช้อปปิ้ง และเกร็ดความรู้ประเทศญี่ปุ่นได้เบื้องต้นเท่านั้น
+                                    หากคุณลูกค้าต้องการทราบข้อมูลเชิงลึกเฉพาะเรื่อง
+                                    สามารถปรึกษาเพิ่มเติมได้ที่แอดมิน
+                                    หรือพิจารณาจ้างไกด์นำเที่ยวผู้เชี่ยวชาญกับเราได้เช่นกัน
+                                    <strong>**กรุณาอ่านรายละเอียดเงื่อนไขการให้บริการรถเช่าส่วนตัวพร้อมคนขับกับสยามซานต้า</strong>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ปุ่มกลับไปด้านบน -->
+        <button id="backToTop" onclick="scrollToAllBanName()">
+            <img src="/static/img/icon/app-1646212_1280.png" alt="">
+        </button>
+    </div>
+    {% include 'partials/footer.html' %}
+</body>
+<script src="/static/js/car_001.js"></script>
+
+</html>

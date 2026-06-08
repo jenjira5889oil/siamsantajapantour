@@ -1,0 +1,506 @@
+<link rel="stylesheet" href="/static/css/navbar.css">
+
+<body>
+  <div class="mobile-header">
+    <div class="content_header">
+      <div class="mobile-nav-toggle" onclick="toggleMobileNav()">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="mobile-brand">
+        <img src="/static/img/homenewver/nav/logo.png" alt="Logo" class="mobile-logo">
+        <div class="mobile-company-info">
+          <div class="mobile-title">SIAMSANTA JAPAN TOUR</div>
+          <div class="mobile-subtitle">บริษัท สยาม ซานต้า กรุ๊ป จำกัด <br>
+            เที่ยวญี่ปุ่นอุ่นใจ ต้องไปกับสยามซานต้า</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobileSidebar" class="mobile-sidebar">
+    <a href="{{ url_for('home') }}">หน้าแรก</a>
+
+    <a href="{{ url_for('privatetour') }}">
+      เที่ยวญี่ปุ่นส่วนตัว
+      <img class="dropdown1" id="menuPrivateTour" src="/static/img/icon/angle-down-solid.svg" alt="down">
+    </a>
+    <div id="submenuPrivateTour" class="mobile-submenu">
+      <a href="{{ url_for('standard') }}">แพ็คเกจเที่ยวญี่ปุ่นส่วนตัว STANDARD</a>
+      <a href="{{ url_for('gold') }}">แพ็กเกจเที่ยวญี่ปุ่นส่วนตัว GOLD</a>
+      <a href="{{ url_for('premium') }}"> แพ็กเกจเที่ยวญี่ปุ่นส่วนตัว PREMIUM PLUS</a>
+      <a href="{{ url_for('premiumvvip') }}">แพ็กเกจเที่ยวญี่ปุ่นส่วนตัว PREMIUM VVIP</a>
+      <a href="{{ url_for('tourgroup') }}">แพ็กเกจเที่ยวญี่ปุ่นส่วนตัว กรุ๊ปเหมาส่วนตัว</a>
+    </div>
+
+    <a href="{{ url_for('privatetourpackages') }}">
+      โปรแกรมเที่ยวญี่ปุ่น
+      <img class="dropdown2" id="menuProgram" src="/static/img/icon/angle-down-solid.svg" alt="down">
+    </a>
+    <div id="submenuProgram" class="mobile-submenu-program">
+      <div class="city-grid">
+        <a href="{{ url_for('show_country_page', city_name='Tokyo') }}">โตเกียว</a>
+        <a href="{{ url_for('show_country_page', city_name='Osaka') }}">โอซาก้า</a>
+        <a href="{{ url_for('show_country_page', city_name='Hokkaido') }}">ฮอกไกโด</a>
+        <a href="{{ url_for('show_country_page', city_name='Nagoya') }}">นาโกย่า</a>
+        <a href="{{ url_for('show_country_page', city_name='Fukuoka') }}">ฟุกุโอกะ</a>
+        <a href="{{ url_for('show_country_page', city_name='Sendai') }}">เซนได</a>
+        <a href="{{ url_for('show_country_page', city_name='Nikko') }}">นิกโก้</a>
+        <a href="{{ url_for('show_country_page', city_name='Hiroshima') }}">ฮิโรชิมะ</a>
+        <a href="{{ url_for('show_country_page', city_name='Okinawa') }}">โอกินาวา</a>
+        <a href="{{ url_for('show_country_page', city_name='Nara') }}">นารา</a>
+        <a href="{{ url_for('show_country_page', city_name='Kobe') }}">โกเบ</a>
+        <a href="{{ url_for('show_country_page', city_name='Kamikochi') }}">คามิโกจิ</a>
+        <a href="{{ url_for('show_country_page', city_name='Hakuba') }}">ฮาคุบะ</a>
+        <a href="{{ url_for('show_country_page', city_name='Shirakawa-go') }}">ชิราคาวาโกะ</a>
+        <a href="{{ url_for('show_country_page', city_name='Universal') }}">ยูนิเวอร์แซล</a>
+        <a href="{{ url_for('show_country_page', city_name='Disneyland') }}">ดิสนี่ย์แลนด์</a>
+        <a href="{{ url_for('show_country_page', city_name='Legoland') }}">เลโกแลนด์</a>
+        <a href="{{ url_for('show_country_page', city_name='Skiresort') }}">สกีรีสอร์ท</a>
+      </div>
+      <div class="lifestyle-buttons">
+        <a href="/privatetourpackages?category=พักผ่อน" class="btn ">พักผ่อน</a>
+        <a href="/privatetourpackages?category=ผจญภัย" class="btn ">ผจญภัย</a>
+        <a href="/privatetourpackages?category=ประวัติศาสตร์" class="btn ">ประวัติศาสตร์</a>
+        <a href="/privatetourpackages?category=ชิมอาหาร" class="btn ">ชิมอาหาร</a>
+        <a href="/privatetourpackages?category=สุดหรู" class="btn ">สุดหรู</a>
+        <a href="/privatetourpackages?category=ธรรมชาติ" class="btn ">ธรรมชาติ</a>
+        <a href="/privatetourpackages?category=สำหรับครอบครัว" class="btn ">สำหรับครอบครัว</a>
+        <a href="/privatetourpackages?category=ศึกษาดูงาน" class="btn ">ศึกษาดูงาน</a>
+      </div>
+    </div>
+
+    <a href="{{ url_for('jointours') }}" id="menuProgramJoin">
+      แพ็กเกจทัวร์ญี่ปุ่น
+      <img class="dropdown1" src="/static/img/icon/angle-down-solid.svg" alt="down">
+    </a>
+
+    <div id="submenuProgramJoin" class="mobile-submenu-program">
+      <div class="city-grid">
+        <a href="{{ url_for('jointours', city='โตเกียว') }}">โตเกียว</a>
+        <a href="{{ url_for('jointours', city='โอซาก้า') }}">โอซาก้า</a>
+        <a href="{{ url_for('jointours', city='ฮอกไกโด') }}">ฮอกไกโด</a>
+        <a href="{{ url_for('jointours', city='นาโกย่า') }}">นาโกย่า</a>
+        <a href="{{ url_for('jointours', city='ฟุกุโอกะ') }}">ฟุกุโอกะ</a>
+        <a href="{{ url_for('jointours', city='เซนได') }}">เซนได</a>
+        <a href="{{ url_for('jointours', city='นิกโก้') }}">นิกโก้</a>
+        <a href="{{ url_for('jointours', city='ฮิโรชิมะ') }}">ฮิโรชิมะ</a>
+        <a href="{{ url_for('jointours', city='โอกินาวา') }}">โอกินาวา</a>
+        <a href="{{ url_for('jointours', city='นารา') }}">นารา</a>
+        <a href="{{ url_for('jointours', city='โกเบ') }}">โกเบ</a>
+        <a href="{{ url_for('jointours', city='คามิโกจิ') }}">คามิโกจิ</a>
+        <a href="{{ url_for('jointours', city='ฮาคุบะ') }}">ฮาคุบะ</a>
+        <a href="{{ url_for('jointours', city='ชิราคาวาโกะ') }}">ชิราคาวาโกะ</a>
+        <a href="{{ url_for('jointours', city='ยูนิเวอร์แซล') }}">ยูนิเวอร์แซล</a>
+        <a href="{{ url_for('jointours', city='ดิสนี่ย์แลนด์') }}">ดิสนี่ย์แลนด์</a>
+        <a href="{{ url_for('jointours', city='เลโกแลนด์') }}">เลโกแลนด์</a>
+        <a href="{{ url_for('jointours', city='สกีรีสอร์ท') }}">สกีรีสอร์ท</a>
+      </div>
+    </div>
+    <a href="{{ url_for('carprivate') }}">รถนำเที่ยวส่วนตัว
+      <img class="dropdown1" id="menuPrivateCar" src="/static/img/icon/angle-down-solid.svg" alt="down">
+    </a>
+    <div id="submenuPrivateCar" class="mobile-submenu">
+      <a href="{{ url_for('carprivate') }}?car=voxy">รถสำหรับ 1-2 ท่าน</a>
+      <a href="{{ url_for('carprivate') }}?car=alphard">รถสำหรับ 3-5 ท่าน</a>
+      <a href="{{ url_for('carprivate') }}?car=van">รถสำหรับ 6-9 ท่าน</a>
+      <a href="{{ url_for('carprivate') }}?car=micro">รถสำหรับ 10-15 ท่าน</a>
+      <a href="{{ url_for('carprivate') }}?car=bus">รถสำหรับ 16-25 ท่าน</a>
+      <a href="{{ url_for('carprivate') }}?car=fullbus">รถสำหรับ 26-35 ท่าน</a>
+    </div>
+
+    <a href="{{ url_for('promotion') }}">โปรโมชั่น</a>
+    <a href="{{ url_for('review') }}">รีวิวลูกค้า</a>
+    <a href="{{ url_for('about') }}">เกี่ยวกับเรา</a>
+    <a href="{{ url_for('blog') }}">บทความเที่ยวญี่ปุ่น
+      <img class="dropdown1" id="menublog" src="/static/img/icon/angle-down-solid.svg" alt="down">
+    </a>
+    <div id="submenublog" class="mobile-submenu">
+      <a href="{{ url_for('show_category_full', category='ซานต้าพากิน') }}">ซานต้าพากิน</a>
+      <a href="{{ url_for('show_category_full', category='ซานต้าพาเที่ยว') }}">ซานต้าพาเที่ยว</a>
+      <a href="{{ url_for('show_category_full', category='ซานต้าพาพักผ่อน') }}">ซานต้าพาพักผ่อน</a>
+      <a href="{{ url_for('show_category_full', category='ซานต้าพาช้อป') }}">ซานต้าพาช้อป</a>
+      <a href="{{ url_for('show_category_full', category='ซานต้าพามู') }}">ซานต้าพามู</a>
+      <a href="{{ url_for('show_category_full', category='ซานต้าพารู้') }}">ซานต้าพารู้</a>
+    </div>
+    <a class="btn_login" href="{{ url_for('login') }}"></a>
+  </div>
+
+  <div id="mobileOverlay" class="mobile-overlay"></div>
+
+  <header class="header">
+    <div class="top-bar">
+      <div class="logo-area">
+        <img src="/static/img/homenewver/nav/logo.png" alt="Logo" class="logo">
+        <div class="company-info">
+          <h1>SIAMSANTA JAPAN TOUR</h1>
+          <p>บริษัท สยาม ซานต้า กรุ๊ป จำกัด <br>เที่ยวญี่ปุ่นอุ่นใจ ต้องไปกับสยามซานต้า</p>
+          <strong>ใบอนุญาตเลขที่ กทท. 11/11324</strong>
+        </div>
+      </div>
+      <div class="contact-area">
+        <div class="contact_1">
+          <div class="line"></div>
+          <div class="working-hours">
+            <div>จันทร์ - เสาร์ 8:30-17:30</div>
+            <div>อาทิตย์ : หยุดทำการ</div>
+            <div>วันหยุดนักขัตฤกษ์ : หยุดทำการ</div>
+          </div>
+        </div>
+        <div class="contact_2">
+          <p>ติดต่อทริปญี่ปุ่นสุดฟินกับสยามซานต้า</p>
+          <a href="https://lin.ee/zNMjfCh" target="_blank">
+            <img src="/static/img/icon/line.svg" alt="Line" class="line-icon">
+            @siamsantatour
+          </a>
+          <p><strong>📞 02-077-5067</strong></p>
+        </div>
+        <img src="/static/img/icon/nav/callmeee.svg" alt="Staff" class="staff-img">
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <a class="navbar_menu {% if request.endpoint == 'home' %}active{% endif %}"
+        href="{{ url_for('home') }}">หน้าแรก</a>
+      {% set private_routes = ['privatetour', 'standard', 'gold', 'premium', 'premiumvvip','tourgroup'] %}
+
+      <div class="dropdown-container">
+        <a class="navbar_menu {% if request.endpoint in private_routes %}active{% endif %}"
+          href="{{ url_for('privatetour') }}">
+          เที่ยวญี่ปุ่นส่วนตัว
+          <img class="dropdown" src="/static/img/icon/angle-down-solid.svg" alt="down">
+        </a>
+        <div class="dropdown-menu">
+          <a class="menu_a" href="{{ url_for('standard') }}">
+            <img class="icon" src="/static/img/homenewver/Programall/1.jpg"> แพ็กเกจเที่ยวญี่ปุ่นส่วนตัว STANDARD
+          </a>
+          <a class="menu_a" href="{{ url_for('gold') }}">
+            <img class="icon" src="/static/img/homenewver/Programall/2.jpg"> แพ็กเกจเที่ยวญี่ปุ่นส่วนตัว GOLD
+          </a>
+          <a class="menu_a" href="{{ url_for('premium') }}">
+            <img class="icon" src="/static/img/homenewver/Programall/3.jpg"> แพ็กเกจเที่ยวญี่ปุ่นส่วนตัว PREMIUM PLUS
+          </a>
+          <a class="menu_a" href="{{ url_for('premiumvvip') }}">
+            <img class="icon" src="/static/img/homenewver/Programall/4.jpg"> แพ็กเกจเที่ยวญี่ปุ่นส่วนตัว PREMIUM VVIP
+          </a>
+          <a class="menu_a" href="{{ url_for('tourgroup') }}">
+            <img class="icon" src="/static/img/homenewver/tourgroup/bg_tourgroup.jpg"> แพ็กเกจเที่ยวญี่ปุ่นส่วนตัว
+            กรุ๊ปเหมาส่วนตัว
+          </a>
+        </div>
+      </div>
+
+      <div class="dropdown-container mega">
+        <a class="navbar_menu {% if request.endpoint in ['privatetourpackages', 'china_peking', 'china_shanghai', 'china_xian',
+        'china_chengdu', 'china_guangzhou', 'china_guilin', 'china_kunming', 'china_lijiang', 'china_changxing',
+        'china_zhangjiajie', 'china_shenzhen', 'china_hangzhou', 'view_route'] %}active{% endif %}"
+          href="{{ url_for('privatetourpackages') }}">
+          โปรแกรมเที่ยวญี่ปุ่น
+          <img class="dropdown" src="/static/img/icon/angle-down-solid.svg" alt="down">
+        </a>
+
+        <div class="mega-menu">
+          <div class="city-section">
+            <h4>เที่ยวญี่ปุ่นเมือง <strong style="color: red;">แนะนำสุดฮิต</strong></h4>
+            <div class="city-grid">
+              <div><a href="{{ url_for('show_country_page', city_name='Tokyo') }}"><img
+                    src="/static/img/homenewver/nav/logo1.png"> โตเกียว</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Osaka') }}"><img
+                    src="/static/img/homenewver/nav/logo2.png">
+                  โอซาก้า</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Hokkaido') }}"><img
+                    src="/static/img/homenewver/nav/logo3.png"> ฮอกไกโด</a></div>
+              <div><a href="{{ url_for('show_country_page', city_name='Nagoya') }}"><img
+                    src="/static/img/homenewver/nav/logo4.png"> นาโกย่า</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Fukuoka') }}"><img
+                    src="/static/img/homenewver/nav/logo5.png"> ฟุกุโอกะ</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Sendai') }}"><img
+                    src="/static/img/homenewver/nav/logo6.png"> เซนได</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Nikko') }}"><img
+                    src="/static/img/homenewver/nav/logo7.png"> นิกโก้</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Hiroshima') }}"><img
+                    src="/static/img/homenewver/nav/logo8.png"> ฮิโรชิมะ</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Okinawa') }}"><img
+                    src="/static/img/homenewver/nav/logo9.png"> โอกินาวา</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Nara') }}"><img
+                    src="/static/img/homenewver/nav/logo10.png"> นารา</a></div>
+              <div><a href="{{ url_for('show_country_page', city_name='Kobe') }}"><img
+                    src="/static/img/homenewver/nav/logo11.png"> โกเบ</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Kamikochi') }}"><img
+                    src="/static/img/homenewver/nav/logo12.png"> คามิโกจิ</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Hakuba') }}"><img
+                    src="/static/img/homenewver/nav/logo13.png"> ฮาคุบะ</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Shirakawa-go') }}"><img
+                    src="/static/img/homenewver/nav/logo14.png"> ชิราคาวาโกะ</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Universal') }}"><img
+                    src="/static/img/homenewver/nav/logo15.png"> ยูนิเวอร์แซล</a></div>
+              <div><a href="{{ url_for('show_country_page', city_name='Disneyland') }}"><img
+                    src="/static/img/homenewver/nav/logo16.png"> ดิสนี่ย์แลนด์</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Legoland') }}"><img
+                    src="/static/img/homenewver/nav/logo17.png"> เลโกแลนด์</a>
+              </div>
+              <div><a href="{{ url_for('show_country_page', city_name='Skiresort') }}"><img
+                    src="/static/img/homenewver/nav/logo18.png"> สกีรีสอร์ท</a>
+              </div>
+            </div>
+          </div>
+          <div class="lifestyle-section">
+            <h4><img src="/static/img/icon/nav/book.svg" style="width: 20px; margin-right: 5px;"> เที่ยวญี่ปุ่นเมืองตาม
+              <span style="color: red;">ไลฟ์สไตล์</span>
+            </h4>
+            <div class="tags">
+              <div class="row_tags">
+                <a class="tag" href="/privatetourpackages?category=พักผ่อน">พักผ่อน</a>
+                <a class="tag" href="/privatetourpackages?category=ผจญภัย">ผจญภัย</a>
+                <a class="tag" href="/privatetourpackages?category=ประวัติศาสตร์">ประวัติศาสตร์</a>
+                <a class="tag" href="/privatetourpackages?category=ชิมอาหาร">ชิมอาหาร</a>
+              </div>
+              <div class="row_tags">
+                <a class="tag" href="/privatetourpackages?category=สุดหรู">สุดหรู</a>
+                <a class="tag" href="/privatetourpackages?category=ธรรมชาติ">ธรรมชาติ</a>
+                <a class="tag" href="/privatetourpackages?category=สำหรับครอบครัว">สำหรับครอบครัว</a>
+                <a class="tag" href="/privatetourpackages?category=ศึกษาดูงาน">ศึกษาดูงาน</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dropdown-container mega">
+        <a class="navbar_menu {% if request.endpoint in ['jointours', 'view_jointours'] %}active{% endif %}"
+          href="{{ url_for('jointours') }}">แพ็กเกจทัวร์ญี่ปุ่น
+          <img class="dropdown" src="/static/img/icon/angle-down-solid.svg" alt="down">
+        </a>
+        <div class="mega-menu">
+          <div class="city-section">
+            <h4>แพ็กเกจทัวร์ญี่ปุ่น<strong style="color: red;">แนะนำสุดฮิต</strong></h4>
+            <div class="city-grid">
+              <div><a href="{{ url_for('jointours', city='โตเกียว') }}"><img src="/static/img/homenewver/nav/logo1.png">
+                  โตเกียว</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='โอซาก้า') }}"><img src="/static/img/homenewver/nav/logo2.png">
+                  โอซาก้า</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='ฮอกไกโด') }}"><img src="/static/img/homenewver/nav/logo3.png">
+                  ฮอกไกโด</a></div>
+              <div><a href="{{ url_for('jointours', city='นาโกย่า') }}"><img src="/static/img/homenewver/nav/logo4.png">
+                  นาโกย่า</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='ฟุกุโอกะ') }}"><img
+                    src="/static/img/homenewver/nav/logo5.png">
+                  ฟุกุโอกะ</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='เซนได') }}"><img src="/static/img/homenewver/nav/logo6.png">
+                  เซนได</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='นิกโก้') }}"><img src="/static/img/homenewver/nav/logo7.png">
+                  นิกโก้</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='ฮิโรชิมะ') }}"><img
+                    src="/static/img/homenewver/nav/logo8.png">
+                  ฮิโรชิมะ</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='โอกินาวา') }}"><img
+                    src="/static/img/homenewver/nav/logo9.png">
+                  โอกินาวา</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='นารา') }}"><img src="/static/img/homenewver/nav/logo10.png">
+                  นารา</a></div>
+              <div><a href="{{ url_for('jointours', city='โกเบ') }}"><img src="/static/img/homenewver/nav/logo11.png">
+                  โกเบ</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='คามิโกจิ') }}"><img
+                    src="/static/img/homenewver/nav/logo12.png">
+                  คามิโกจิ</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='ฮาคุบะ') }}"><img src="/static/img/homenewver/nav/logo13.png">
+                  ฮาคุบะ</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='ชิราคาวาโกะ') }}"><img
+                    src="/static/img/homenewver/nav/logo14.png"> ชิราคาวาโกะ</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='ยูนิเวอร์แซล') }}"><img
+                    src="/static/img/homenewver/nav/logo15.png"> ยูนิเวอร์แซล</a></div>
+              <div><a href="{{ url_for('jointours', city='ดิสนี่ย์แลนด์') }}"><img
+                    src="/static/img/homenewver/nav/logo16.png"> ดิสนี่ย์แลนด์</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='เลโกแลนด์') }}"><img
+                    src="/static/img/homenewver/nav/logo17.png"> เลโกแลนด์</a>
+              </div>
+              <div><a href="{{ url_for('jointours', city='สกีรีสอร์ท') }}"><img
+                    src="/static/img/homenewver/nav/logo18.png"> สกีรีสอร์ท</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- <div class="dropdown-container mega">
+        <a class="navbar_menu {% if request.endpoint == 'carprivate' %}active{% endif %}"
+          href="{{ url_for('carprivate') }}">รถนำเที่ยวส่วนตัว
+          <img class="dropdown" src="/static/img/icon/angle-down-solid.svg" alt="down">
+        </a>
+        <div class="mega-menu">
+          <div class="lifestyle-section">
+            <h4><img src="/static/img/icon/nav/book.svg" style="width: 20px; margin-right: 5px;"> ขนาดรถนำเที่ยว
+              <span style="color: red;">แนะนำสุดฮิต</span>
+            </h4>
+            <div class="tags">
+              <div class="row_tags">
+                <a class="tag" href="/privatetourpackages?category=พักผ่อน">
+                  <img src="/static/img/car/voxy/byd.webp"> รถสำหรับ 1-2 ท่าน</a>
+                <a class="tag" href="/privatetourpackages?category=ผจญภัย">
+                  <img src="/static/img/car/alphard/alphard2.webp"> รถสำหรับ 3-5 ท่าน</a>
+                <a class="tag" href="/privatetourpackages?category=ประวัติศาสตร์">
+                  <img src="/static/img/car/van/van2.webp">รถสำหรับ 6-9 ท่าน</a>
+              </div>
+              <div class="row_tags">
+                <a class="tag" href="/privatetourpackages?category=ชิมอาหาร">
+                  <img src="/static/img/car/microbus/Mini Bus2.webp">รถสำหรับ 10-15 ท่าน</a>
+                <a class="tag" href="/privatetourpackages?category=สุดหรู">
+                  <img src="/static/img/car/bus/bus2.webp">รถสำหรับ 16-25 ท่าน</a>
+                <a class="tag" href="/privatetourpackages?category=ธรรมชาติ">
+                  <img src="/static/img/car/fullbus/Full Size Bus2.webp">รถสำหรับ 26-35 ท่าน</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> -->
+
+      <div class="dropdown-container">
+        <a class="navbar_menu {% if request.endpoint == 'carprivate' %}active{% endif %}"
+          href="{{ url_for('carprivate') }}">รถนำเที่ยวส่วนตัว
+          <img class="dropdown" src="/static/img/icon/angle-down-solid.svg" alt="down">
+        </a>
+        <div class="dropdown-menu">
+          <a class="menu_a" href="{{ url_for('carprivate') }}?car=voxy">
+            <img class="icon" src="/static/img/car/voxy/byd.webp">
+            รถสำหรับ 1-2 ท่าน
+          </a>
+          <a class="menu_a" href="{{ url_for('carprivate') }}?car=alphard">
+            <img class="icon" src="/static/img/car/alphard/alphard2.webp"> รถสำหรับ 3-5 ท่าน
+          </a>
+          <a class="menu_a" href="{{ url_for('carprivate') }}?car=van">
+            <img class="icon" src="/static/img/car/van/van2.webp"> รถสำหรับ 6-9 ท่าน
+          </a>
+          <a class="menu_a" href="{{ url_for('carprivate') }}?car=micro">
+            <img class="icon" src="/static/img/car/microbus/Mini Bus2.webp">รถสำหรับ 10-15 ท่าน
+          </a>
+          <a class="menu_a" href="{{ url_for('carprivate') }}?car=bus">
+            <img class="icon" src="/static/img/car/bus/bus2.webp">รถสำหรับ 16-25 ท่าน
+          </a>
+          <a class="menu_a" href="{{ url_for('carprivate') }}?car=fullbus">
+            <img class="icon" src="/static/img/car/fullbus/Full Size Bus2.webp">
+            รถสำหรับ 26-35 ท่าน
+          </a>
+        </div>
+      </div>
+
+      <a class="navbar_menu {% if request.endpoint == 'promotion' %}active{% endif %}"
+        href="{{ url_for('promotion') }}">โปรโมชั่น</a>
+      <a class="navbar_menu {% if request.endpoint == 'review' %}active{% endif %}"
+        href="{{ url_for('review') }}">รีวิวลูกค้า</a>
+      <a class="navbar_menu {% if request.endpoint == 'about' %}active{% endif %}"
+        href="{{ url_for('about') }}">เกี่ยวกับเรา</a>
+      {% set blog_categories = [
+      'ซานต้าพากิน', 'ซานต้าพาเที่ยว', 'ซานต้าพาพักผ่อน',
+      'ซานต้าพาช้อป', 'ซานต้าพามู', 'ซานต้าพารู้'
+      ] %}
+
+      {% set is_blog_active = (
+      request.endpoint in ['blog', 'blog_eat', 'blog_trip', 'blog_rest', 'blog_shopping', 'blog_moo',
+      'blog_educate','view_blog']
+      or category in blog_categories
+      ) %}
+
+      <div class="navbar_menu_dropdown">
+        <a class="navbar_menu {% if is_blog_active %}active{% endif %}" href="{{ url_for('blog') }}">
+          บทความเที่ยวญี่ปุ่น
+          <img class="dropdown" src="/static/img/icon/angle-down-solid.svg" alt="down">
+        </a>
+        <div class="navbar_dropdown_content">
+          <a href="{{ url_for('show_category_full', category='ซานต้าพากิน') }}">ซานต้าพากิน</a>
+          <a href="{{ url_for('show_category_full', category='ซานต้าพาเที่ยว') }}">ซานต้าพาเที่ยว</a>
+          <a href="{{ url_for('show_category_full', category='ซานต้าพาพักผ่อน') }}">ซานต้าพาพักผ่อน</a>
+          <a href="{{ url_for('show_category_full', category='ซานต้าพาช้อป') }}">ซานต้าพาช้อป</a>
+          <a href="{{ url_for('show_category_full', category='ซานต้าพามู') }}">ซานต้าพามู</a>
+          <a href="{{ url_for('show_category_full', category='ซานต้าพารู้') }}">ซานต้าพารู้</a>
+        </div>
+      </div>
+      <a class="btn_login" href="{{ url_for('login') }}"></a>
+    </nav>
+  </header>
+</body>
+<script>
+  function toggleMobileNav() {
+    const sidebar = document.getElementById('mobileSidebar');
+    const overlay = document.getElementById('mobileOverlay');
+    const body = document.body;
+
+    const isOpen = sidebar.classList.contains('open');
+
+    if (isOpen) {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+      body.classList.remove('no-scroll');
+    } else {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+      body.classList.add('no-scroll');
+    }
+  }
+
+  // ปิดเมนูเมื่อคลิก overlay
+  document.getElementById("mobileOverlay").addEventListener("click", function () {
+    document.getElementById("mobileSidebar").classList.remove("open");
+    document.getElementById("mobileOverlay").classList.remove("show");
+    document.body.classList.remove("no-scroll");
+  });
+
+  // เปิด/ปิด submenu
+  document.getElementById("menuPrivateTour").addEventListener("click", function (e) {
+    e.preventDefault();
+    const submenu = document.getElementById("submenuPrivateTour");
+    submenu.style.display = submenu.style.display === "flex" ? "none" : "flex";
+  });
+  document.getElementById("menuPrivateCar").addEventListener("click", function (e) {
+    e.preventDefault();
+    const submenu = document.getElementById("submenuPrivateCar");
+    submenu.style.display = submenu.style.display === "flex" ? "none" : "flex";
+  });
+
+  document.getElementById("menublog").addEventListener("click", function (e) {
+    e.preventDefault();
+    const submenu = document.getElementById("submenublog");
+    submenu.style.display = submenu.style.display === "flex" ? "none" : "flex";
+  });
+
+  document.getElementById("menuProgram").addEventListener("click", function (e) {
+    e.preventDefault();
+    const submenu = document.getElementById("submenuProgram");
+    submenu.style.display = submenu.style.display === "flex" ? "none" : "flex";
+  });
+
+  document.getElementById("menuProgramJoin").addEventListener("click", function (e) {
+    e.preventDefault(); // ป้องกันการไปหน้า jointours ทันที
+    const submenu = document.getElementById("submenuProgramJoin"); // อ้างอิง div submenu
+    submenu.style.display = submenu.style.display === "flex" ? "none" : "flex";
+  });
+
+</script>
+<script src="//static.fliphtml5.com/web/js/plugin/LightBox/js/fliphtml5-light-box-api-min.js"></script>
+
+</html>

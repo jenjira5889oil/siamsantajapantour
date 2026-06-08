@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/blog_view.css">
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>{{ category }} บทความ เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+
+    <section id="banner">
+        <div class="banner-background">
+            <img src="/static/img/homenewver/blog/bg_bolg.jpg" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>{{ category }}</h1>
+            <p>รวมบทความทั้งหมดในหมวด "{{ category }}"</p>
+        </div>
+    </section>
+
+    <section id="blog-list">
+        <div class="con_link">
+            <p>
+                <a class="text_con_link" href="{{ url_for('home') }}">หน้าเเรก</a> /
+                <a class="text_con_link_active" href="{{ url_for('blog') }}">บทความเที่ยวจีน</a> /
+                <span class="text_con_link_current">{{ category }}</span>
+            </p>
+        </div>
+
+        <h2 class="category-title">{{ category }}</h2>
+
+        <div class="blog-grid">
+            {% for blog in blogs %}
+            <div class="blog-card">
+                <a href="{{ url_for('view_blog', title=blog.title | replace(' ', '-') | urlencode) }}">
+                    <div class="image-container">
+                        {% if blog.image_main %}
+                        <img src="{{ url_for('static', filename='upload/blogs/main/' + blog.image_main) }}"
+                            alt="{{ blog.title }}">
+                        {% endif %}
+                    </div>
+                    <p class="blog-title">{{ blog.title }}</p>
+                </a>
+            </div>
+            {% else %}
+            <p>ยังไม่มีบทความในหมวดนี้</p>
+            {% endfor %}
+        </div>
+
+        <div class="pagination">
+            {% if current_page > 1 %}
+            <a href="{{ url_for('show_category_full', category=category, page=current_page-1) }}" class="arrow">«</a>
+            {% endif %}
+
+            {% for page_num in range(1, total_pages + 1) %}
+            <a href="{{ url_for('show_category_full', category=category, page=page_num) }}"
+                class="page {% if page_num == current_page %}active{% endif %}">
+                {{ page_num }}
+            </a>
+            {% endfor %}
+
+            {% if current_page < total_pages %} <a
+                href="{{ url_for('show_category_full', category=category, page=current_page+1) }}" class="arrow">»</a>
+                {% endif %}
+        </div>
+
+    </section>
+
+
+    {% include 'partials/footer.html' %}
+</body>
+
+</html>

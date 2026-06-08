@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/jointours.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" href="/static/img/homenewver/nav/logo.png" type="image/svg+xml" />
+    <title>แพ็กเกจเที่ยวญี่ปุ่น เที่ยวญี่ปุ่นส่วนตัว - SIAMSANTA JAPAN TOUR</title>
+</head>
+
+<body>
+    {% include 'partials/header.html' %}
+    <section id="banner">
+        <div class="banner-background">
+            <img src="/static/img/homenewver/bg_join.jpg" alt="banner1">
+        </div>
+        <div class="context_banner">
+            <h1>แพ็กเกจเที่ยวญี่ปุ่น</h1>
+            <p>จัดโปรแกรมทัวร์อย่างอิสระ ทุกสไตล์การเที่ยว ครบจบในทริปเดียว</p>
+        </div>
+    </section>
+
+
+    <section id="privatetourpage">
+        <div class="con_link">
+            <p><a class="text_con_link" href="{{ url_for('home') }}">หน้าเเรก</a>/<a class="text_con_link_active"
+                    href="{{ url_for('jointours') }}"> แพ็กเกจทัวร์ญี่ปุ่น</a></p>
+        </div>
+        <h2 class="header_sec1">แพ็กเกจทัวร์<span>ประเทศญี่ปุ่น</span></h2>
+        <div class="top-bar1">
+            <p>แสดง <span style="color: #b20000;">{{ filtered_count }}</span> จาก <span style="color: #b20000;">{{
+                    total_count }}</span> ผลลัพธ์</p>
+        </div>
+        <div class="privatetour-container">
+
+            <aside class="sidebar">
+                <form class="search-form" method="get" action="{{ url_for('jointours') }}">
+                    <h2 class="search-title">ค้นหาแพ็กเกจ</h2>
+
+                    <input type="text" name="code" placeholder="รหัสแพ็กเกจ" value="{{ request.args.get('code', '') }}">
+                    <select name="city">
+                        <option value="">--- เลือกเมือง ---</option>
+                        {% for city in cities %}
+                        <option value="{{ city }}">{{ city }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="duration">
+                        <option value="">--- ระยะเวลา ---</option>
+                        {% for duration in durations %}
+                        <option value="{{ duration }}">{{ duration }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="airline">
+                        <option value="">--- สายการบิน ---</option>
+                        {% for airline in airlines %}
+                        <option value="{{ airline }}">{{ airline }}</option>
+                        {% endfor %}
+                    </select>
+                    <select name="month">
+                        <option value="">--- เดือนเดินทาง ---</option>
+                        {% set thai_months = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+                        'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'] %}
+                        {% for m in thai_months %}
+                        <option value="{{ m }}" {% if request.args.get('month')==m %}selected{% endif %}>{{ m }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <input type="number" name="price_range" placeholder="ราคาไม่เกิน">
+
+                    <button type="submit" class="btn-search">ค้นหา</button>
+                    <a href="{{ url_for('jointours') }}" class="btn-reset">รีเซ็ต</a>
+                </form>
+            </aside>
+
+            <main class="content">
+                <div class="card-grid">
+                    {% for jointour in jointours %}
+                    <div class="package-info">
+                        <img src="{{ url_for('static', filename='upload/joinpackage/main/' + jointour.image_url) }}"
+                            alt="package image">
+
+                        <div class="con_row1_chinaroutes">
+                            <p class="name"><strong>{{ jointour.name[:60] }}{% if jointour.name|length > 80 %}...{%
+                                    endif %}</strong></p>
+
+                            <div class="con_row2_chinaroutes">
+                                <div class="row1_chinaroutes">
+                                    <div>
+                                        <img src="/static/img/privertour/icon/gps.svg">
+                                        <p>{{ jointour.city }}</p>
+                                    </div>
+                                    <div>
+                                        <img src="/static/img/privertour/icon/check-verified.svg">
+                                        <div>
+                                            <img src="/static/img/airline/{{ jointour.airline }}.png"
+                                                alt="{{ jointour.airline }}"
+                                                style="height: 50px; width: 50px; object-fit: contain;">
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row1_chinaroutes">
+                                    <div>
+                                        <img src="/static/img/privertour/icon/calendar-date.svg">
+                                        <p>{{ jointour.duration }}</p>
+                                    </div>
+                                    <div>
+                                        <img src="/static/img/privertour/icon/tag-01.svg">
+                                        <p>{{ jointour.code }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="con_price">
+                                <p class="price"><strong>฿ {{ "{:,.0f}".format(jointour.price | float) }} .-</strong>
+                                </p>
+                                <a href="{{ url_for('view_jointours', code=jointour.code) }}"
+                                    class="btn-download">รายละเอียดโปรแกรม</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p>ยังไม่มีแพ็กเกจทัวร์</p>
+                    {% endfor %}
+                </div>
+
+                <div class="pagination">
+                    {% if total_pages > 1 %}
+                    <ul class="pagination-list">
+
+                        {# ✅ คำนวณกลุ่มเลขหน้าแบบ 3 หน้า #}
+                        {% set group_size = 3 %}
+                        {% set group_index = (current_page - 1) // group_size %}
+                        {% set start_page = group_index * group_size + 1 %}
+                        {% set end_page_calc = start_page + group_size - 1 %}
+                        {% if end_page_calc > total_pages %}
+                        {% set end_page = total_pages %}
+                        {% else %}
+                        {% set end_page = end_page_calc %}
+                        {% endif %}
+
+                        {# ◀️ ลูกศรย้อนกลุ่ม #}
+                        {% if start_page > 1 %}
+                        {% set args = request.args.to_dict() %}
+                        {% set args = args.update({'page': start_page - 1}) or args %}
+                        <li><a href="{{ url_for('jointours', **args) }}">&laquo;</a></li>
+                        {% endif %}
+
+                        {# 🔢 แสดงเลขหน้า #}
+                        {% for p in range(start_page, end_page + 1) %}
+                        {% set args = request.args.to_dict() %}
+                        {% set args = args.update({'page': p}) or args %}
+                        <li class="{% if p == current_page %}active{% endif %}">
+                            <a href="{{ url_for('jointours', **args) }}">{{ p }}</a>
+                        </li>
+                        {% endfor %}
+
+                        {# ▶️ ลูกศรถัดไปกลุ่ม #}
+                        {% if end_page < total_pages %} {% set args=request.args.to_dict() %} {% set
+                            args=args.update({'page': end_page + 1}) or args %} <li><a
+                                href="{{ url_for('jointours', **args) }}">&raquo;</a></li>
+                            {% endif %}
+
+                    </ul>
+                    {% endif %}
+                </div>
+
+
+            </main>
+        </div>
+    </section>
+    {% include 'partials/footer.html' %}
+    <script src="/static/js/standard.js"></script>
+    <script>
+        function updateAirlineImage() {
+            const select = document.getElementById("airlineSelect");
+            const logo = document.getElementById("airlineLogo");
+            const selectedValue = select.value;
+
+            if (selectedValue) {
+                logo.src = "/static/img/airline/" + selectedValue + ".png";
+                logo.alt = selectedValue;
+            } else {
+                logo.src = "/static/img/privertour/icon/check-verified.svg";
+                logo.alt = "No Airline Selected";
+            }
+        }
+    </script>
+</body>
+
+</html>

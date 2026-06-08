@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where.exe python *)",
+      "Bash(where.exe python3 *)",
+      "Bash(where.exe py *)"
+    ]
+  }
+}
